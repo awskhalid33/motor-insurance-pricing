@@ -1,0 +1,74 @@
+project:
+  name: motor-pricing-review
+  version: "0.1.0"
+  seed: 42
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  figures: outputs/figures
+  tables: outputs/tables
+
+# Candidate datasets (subject to source verification)
+data:
+  frequency:
+    name: freMTPL2freq
+    openml_id: 41214
+  severity:
+    name: freMTPL2sev
+    openml_id: 41215
+
+# Proportion of policies in each dataset
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+
+cross_validation:
+  folds: 5
+
+# Claim caps estimated using the training data
+# A quantile of 1 represents the uncapped analysis
+large_losses:
+  primary_quantile: 0.995
+  sensitivity_quantiles:
+    - 0.99
+    - 1.00
+
+# Model comparison and selection
+evaluation:
+  tweedie_power: 1.5
+  bootstrap_iterations: 2000
+  confidence_level: 0.95
+  minimum_deviance_improvement: 0.01
+  improvement_sensitivity:
+    - 0.005
+    - 0.02
+  calibration_lower: 0.95
+  calibration_upper: 1.05
+  glm_preference_tolerance: 0.005
+  maximum_interactions: 2
+  risk_groups: 10
+
+# Illustrative annual pricing assumptions
+pricing:
+  currency: EUR
+  fixed_expense: 30
+  commission_rate: 0.10
+  variable_expense_rate: 0.05
+  profit_margin: 0.05
+  reinsurance_premium: 0
+  rate_change_thresholds:
+    - 0.10
+    - 0.25
+  claims_inflation_stresses:
+    - 0.10
+    - 0.20
+
+# Reserving assumptions
+reserving:
+  currency: USD
+  bootstrap_iterations: 10000
+  bf_prior_sensitivity:
+    - -0.10
+    - 0.10

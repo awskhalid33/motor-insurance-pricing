@@ -1,0 +1,20 @@
+Package: motorpricingreview
+Type: Project
+Title: Motor Insurance Pricing and Reserving
+Version: 0.1.0
+Authors@R: person("Aws", "Khalid", role = c("aut", "cre"))
+Description: A reproducible actuarial investigation of motor
+    insurance pricing, model validation, commercial rate reviews
+    and claims reserving.
+License: MIT
+Encoding: UTF-8
+Depends:
+    R (>= 4.5.0)
+Imports:
+    renv,
+    targets,
+    testthat,
+    yaml,
+    digest,
+    knitr,
+    rmarkdown

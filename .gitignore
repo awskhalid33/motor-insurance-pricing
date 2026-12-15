@@ -1,0 +1,34 @@
+
+# macOS
+.DS_Store
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Local credentials
+.Renviron
+.env
+.env.*
+
+# Local datasets
+/data/raw/
+/data/processed/
+
+# Pipeline cache
+/_targets/
+
+# Quarto generated files
+/.quarto/
+/_site/
+*_cache/
+*_files/
+
+# Temporary files
+*.tmp
+*.log
+
+# Working project plan
+/Motor-Pricing-and-Reserving-Plan.pdf
