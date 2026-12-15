@@ -1,0 +1,5 @@
+"Group","Policies","Exposure","ReportedClaims","RecordedClaims","RecordedLoss"
+"Equal positive counts",24943,17277.1082610974,26443,26443,59908673.1699996
+"Positive reported count without severity",9116,4605.45743169393,9657,0,0
+"Reported count exceeds recorded count",1,0.82,2,1,543.33
+"Zero reported and recorded counts",643953,336616.05976979,0,0,0

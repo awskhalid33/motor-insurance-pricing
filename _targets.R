@@ -4,7 +4,9 @@ source("R/config.R")
 source("R/data_acquisition.R")
 source("R/data_import.R")
 source("R/data_audit.R")
-
+source("R/data_reconciliation.R")
+source("R/reconciliation_sensitivity.R")
+source("R/export_tables.R")
 list(
 
     # Read the modelling assumptions
@@ -65,5 +67,37 @@ list(
     tar_target(
         raw_audit,
         audit_motor_data(frequency, severity)
+    ),
+
+    # Reconcile the frequency and severity datasets
+    tar_target(
+        reconciliation,
+        reconcile_motor_data(frequency, severity)
+    ),
+
+
+    # Summarise the reconciled insurance portfolio
+    tar_target(
+        reconciliation_summary,
+        summarise_reconciliation(reconciliation)
+    ),
+
+    # Investigate alternative reconciliation assumptions
+    tar_target(
+        reconciliation_sensitivity,
+        analyse_reconciliation_sensitivity(
+            reconciliation
+        )
+    ),
+
+    # Export the reconciliation and sensitivity results
+    tar_target(
+        reconciliation_tables,
+        export_reconciliation_tables(
+            reconciliation_summary,
+            reconciliation_sensitivity,
+            config$paths$tables
+        ),
+        format = "file"
     )
 )

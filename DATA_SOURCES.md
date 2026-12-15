@@ -152,3 +152,37 @@ checksums of the recovered files were found to match
 those recorded in the data manifest.
 
 Public archival copies have not yet been established.
+
+## Reconciled Modelling Population
+
+The frequency and severity datasets were reconciled by
+aggregating the severity observations by policy
+identifier before joining the datasets.
+
+The primary modelling population consists of 668,897
+policies, with 9,116 unresolved policies retained
+separately.
+
+The original reported claim counts, recorded claim
+counts and recorded claim amounts have been preserved
+as separate variables.
+
+The primary modelling population contains 26,444
+recorded severity observations and a total recorded
+claim amount of EUR 59,909,216.50.
+
+The 195 severity observations without corresponding
+policy identifiers were retained separately and were
+not included in the primary modelling population.
+
+Checks were implemented to verify the conservation of
+policy identifiers, exposures, claim counts and
+recorded claim amounts.
+
+The results of the reconciliation and the alternative
+assumptions are available in outputs/tables/.
+
+The primary modelling target represents recorded
+positive claim costs within the eligible population.
+It does not necessarily represent the total cost of
+all reported insurance incidents.

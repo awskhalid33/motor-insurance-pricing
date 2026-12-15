@@ -170,4 +170,61 @@ The original exposures and claim counts will initially
 be retained without capping. Alternative treatments will
 be considered through sensitivity analysis.
 
-Status: Proposed.
+Status: Implemented. Selection bias and fitted-model
+sensitivity investigations remain outstanding.
+## D011. Reconciliation Sensitivity Analysis
+
+Following the reconciliation of the frequency and
+severity datasets, 668,897 policies were retained in
+the primary modelling population.
+
+The retained policies accounted for a total exposure of
+353,893.988031 policy-years, 26,444 recorded claims
+and EUR 59,909,216.50 in recorded losses.
+
+The observed annual claim frequency was approximately
+0.07472, with a mean recorded claim severity of
+EUR 2,265.51. This resulted in an annual recorded loss
+cost of EUR 169.29.
+
+Several alternative reconciliation assumptions were
+considered to investigate the sensitivity of these
+results.
+
+Retaining all original policies and using only the
+recorded losses reduced the annual loss cost to
+EUR 167.11, representing a reduction of approximately
+1.285% relative to the primary reconciliation.
+
+Excluding the single policy with unequal positive claim
+counts had a negligible effect on the annual loss cost.
+Similarly, capping exposures at one year increased the
+annual loss cost by approximately 0.039%.
+
+Therefore, the original exposures and the primary
+reconciliation methodology were retained.
+
+A further sensitivity analysis was conducted to
+investigate the potential effect of unobserved claim
+amounts. Several hypothetical assumptions were applied
+to the 9,658 unresolved reported claim counts.
+
+Under the highest illustrative assumption considered,
+the annual loss cost increased to EUR 234.46,
+representing an increase of approximately 40.30%
+relative to the all-policy recorded-loss benchmark.
+
+These hypothetical amounts are not estimates of the
+actual unobserved losses and will not be used as
+observed modelling outcomes.
+
+Although the primary reconciliation provides an
+internally consistent modelling population, the
+exclusion of unresolved policies may introduce
+selection bias.
+
+The characteristics of these policies and the
+sensitivity of the fitted models to their treatment
+will be investigated using training data.
+
+Status: Implemented for descriptive portfolio analysis.

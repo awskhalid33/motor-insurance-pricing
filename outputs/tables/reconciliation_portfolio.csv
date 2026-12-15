@@ -1,0 +1,5 @@
+"Component","Policies","Exposure","ReportedClaims","RecordedClaims","RecordedLoss"
+"All original policies",678013,358499.44546293,36102,26444,59909216.4999996
+"Eligible policies",668897,353893.988030992,26445,26444,59909216.4999996
+"Quarantined policies",9116,4605.45743169393,9657,0,0
+"Unmatched severity",NA,NA,NA,195,788714.18

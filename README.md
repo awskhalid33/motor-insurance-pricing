@@ -17,33 +17,40 @@ when estimating future claim payments using only the information
 available at an earlier valuation date.
 
 
+
 ## Current Project Status
 
-The initial project infrastructure, data acquisition and
-data quality investigation have been completed.
+The project infrastructure, data acquisition, initial
+data quality investigation and data reconciliation
+have been completed.
 
-Both original datasets have been verified against the
-checksums provided by OpenML. A permanent data manifest
-and a separate compressed backup have also been created.
+The original datasets have been verified and preserved
+using a permanent data manifest and a separate
+compressed backup.
 
-The acquisition system supports local verification,
-backup recovery and alternative download sources.
+The original frequency dataset contains 678,013
+policies, of which 668,897 were retained in the
+primary modelling population.
 
-The original datasets were successfully recovered from
-the compressed backup under simulated loss of internet
-access.
+The reconciled portfolio accounts for 353,893.99
+policy-years of exposure, 26,444 recorded claims
+and EUR 59.91 million in recorded losses.
 
-The current analytical pipeline consists of nine targets,
-covering configuration validation, data import and the
-initial data quality investigation.
+Alternative reconciliation assumptions were
+investigated to assess the sensitivity of the
+observed actuarial quantities.
 
-A total of 38 automated test cases, containing 62 test
-assertions, have been implemented and passed.
+The current analytical pipeline consists of 13
+targets, with 63 automated test cases containing
+144 test assertions.
 
-The next stage consists of reconciling the frequency and
-severity datasets to establish a consistent modelling
-population.
+The reconciliation results and sensitivity analysis
+are available in outputs/tables/.
 
+The next stage consists of establishing the
+experimental design, data partitions and model
+evaluation methodology before fitting the
+statistical models.
 
 ## 2. Data
 
