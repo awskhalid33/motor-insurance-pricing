@@ -1,10 +1,21 @@
 library(testthat)
 
-# Load the functions required for testing
+# Create an environment for the functions used in the tests
 test_env <- new.env(parent = globalenv())
 
-sys.source("R/config.R", envir = test_env)
+# Load the R functions
+r_files <- list.files(
+    "R",
+    pattern = "\\.R$",
+    full.names = TRUE
+)
 
+for (path in r_files) {
+
+    sys.source(path, envir = test_env)
+}
+
+# Record the location of the configuration file
 test_env$config_path <- normalizePath(
     "config.yml",
     mustWork = TRUE

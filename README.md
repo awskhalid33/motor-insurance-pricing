@@ -16,6 +16,35 @@ The reserving analysis examines the accuracy of different methods
 when estimating future claim payments using only the information
 available at an earlier valuation date.
 
+
+## Current Project Status
+
+The initial project infrastructure, data acquisition and
+data quality investigation have been completed.
+
+Both original datasets have been verified against the
+checksums provided by OpenML. A permanent data manifest
+and a separate compressed backup have also been created.
+
+The acquisition system supports local verification,
+backup recovery and alternative download sources.
+
+The original datasets were successfully recovered from
+the compressed backup under simulated loss of internet
+access.
+
+The current analytical pipeline consists of nine targets,
+covering configuration validation, data import and the
+initial data quality investigation.
+
+A total of 38 automated test cases, containing 62 test
+assertions, have been implemented and passed.
+
+The next stage consists of reconciling the frequency and
+severity datasets to establish a consistent modelling
+population.
+
+
 ## 2. Data
 
 Three separate settings are considered:
@@ -100,6 +129,29 @@ The reasons for the main methodological decisions are recorded
 in DECISIONS.md.
 
 Raw and processed datasets are excluded from version control.
+
+
+### Data Acquisition
+
+The original datasets can be obtained and verified by running:
+
+```bash
+Rscript scripts/download_data.R
+```
+
+The dataset versions, file sizes and checksums are given in
+data_manifest.yml.
+
+If the datasets already exist locally and match the recorded
+checksums, no further download is required. Otherwise, the
+original source and any registered alternative sources are
+considered.
+
+An extracted local backup can also be supplied. Any recovered
+file must match the checksums recorded in the data manifest
+before it is used in the analysis.
+
+The original datasets are retained without modification.
 
 
 ### Running the Analysis

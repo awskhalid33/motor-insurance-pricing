@@ -17,4 +17,5 @@ Imports:
     yaml,
     digest,
     knitr,
-    rmarkdown
+    rmarkdown,
+    jsonlite

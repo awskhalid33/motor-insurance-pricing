@@ -105,3 +105,69 @@ and the commercial implications to be investigated fully
 before extending the project.
 
 Status: Accepted.
+
+## D009. Data Preservation and Reproducibility
+
+Both motor insurance datasets were obtained from OpenML
+(version 1). The MD5 checksums of the downloaded files were
+compared with those provided by OpenML and were found to
+match in both cases.
+
+SHA-256 checksums were also calculated and recorded in
+data_manifest.yml, together with the dataset versions,
+sources, file sizes and expected variables.
+
+Relying solely on OpenML would introduce a limitation to
+the reproducibility of the analysis, as the datasets may
+become unavailable or be modified in the future. Therefore,
+the original files are retained without modification and
+a separate compressed backup is created.
+
+Any alternative source used in future must provide files
+that match the checksums recorded in the data manifest.
+
+Public archival copies will be considered once the
+conditions for redistribution have been established.
+
+Status: Implemented for local preservation and recovery.
+Public archival copies remain outstanding.
+
+## D010. Reconciliation of Frequency and Severity Data
+
+The initial data quality investigation identified a
+difference between the reported claim counts in the
+frequency dataset and the number of observations in the
+severity dataset.
+
+In particular, 9,116 policies with positive reported claim
+counts had no corresponding severity records. Therefore,
+assuming that these policies incurred no losses would
+require an assumption that cannot currently be justified
+using the available data.
+
+For the primary frequency-severity analysis, it is
+proposed that these policies are retained separately
+rather than assigned zero claim amounts.
+
+The severity observations will be aggregated by policy
+identifier before being joined to the frequency dataset.
+This is necessary to prevent the duplication of exposure
+for policies with multiple recorded claims.
+
+The original reported claim count and the number of
+recorded severity observations will be retained as
+separate variables.
+
+The primary modelling target will represent recorded
+positive claim costs rather than all reported claims.
+
+The exclusion of unresolved policies may introduce
+selection bias. Therefore, the characteristics of these
+policies and the sensitivity of the results to alternative
+treatments will be investigated.
+
+The original exposures and claim counts will initially
+be retained without capping. Alternative treatments will
+be considered through sensitivity analysis.
+
+Status: Proposed.

@@ -88,3 +88,67 @@ repository.
 At the current stage, the proposed datasets have not been
 downloaded and their versions, contents and conditions of
 use remain to be verified.
+
+## Initial Data Quality Investigation
+
+Both datasets were successfully imported into R, with
+678,013 observations in the frequency dataset and 26,639
+observations in the severity dataset.
+
+All policy identifiers in the frequency dataset were found
+to be unique. Furthermore, no missing observations were
+identified in either dataset.
+
+A comparison between the datasets identified 9,116 policies
+with positive reported claim counts but no corresponding
+severity records. These policies accounted for 9,657
+reported claims.
+
+Among the policies with corresponding severity records,
+24,943 had equal reported and recorded claim counts,
+whereas one policy had two reported claims and only one
+recorded severity observation.
+
+In addition, 195 severity records associated with six
+policy identifiers could not be matched to the frequency
+dataset. The total recorded amount associated with these
+observations was EUR 788,714.18.
+
+The original frequency dataset contained a total exposure
+of 358,499.445463 policy-years and 36,102 reported claims.
+The total recorded claim amount across the original
+severity dataset was EUR 60,697,930.68.
+
+Capping exposures at one year reduced the total exposure
+by 139.34 policy-years (approximately 0.039%), whilst
+capping reported claim counts at four reduced the total
+reported claim count by 46 (approximately 0.127%).
+
+Although the aggregate effect of these adjustments was
+relatively small, their effect on individual observations
+and subsequent model estimates requires further
+investigation.
+
+No observations were removed or adjusted during the
+initial data quality investigation.
+
+The results of this investigation will be used to establish
+a consistent policy-level dataset before the statistical
+models are fitted.
+
+## Data Availability and Preservation
+
+The original datasets are retained without modification.
+The corresponding versions, file sizes, record counts
+and checksums are recorded in data_manifest.yml.
+
+A separate compressed archive containing both original
+datasets and their source metadata was created and
+verified.
+
+Both datasets were subsequently recovered from the
+archive under simulated loss of internet access. The
+checksums of the recovered files were found to match
+those recorded in the data manifest.
+
+Public archival copies have not yet been established.
