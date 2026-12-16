@@ -170,8 +170,9 @@ The original exposures and claim counts will initially
 be retained without capping. Alternative treatments will
 be considered through sensitivity analysis.
 
-Status: Implemented. Selection bias and fitted-model
-sensitivity investigations remain outstanding.
+Status: Implemented. The training selection bias
+investigation is recorded in D013.
+Fitted-model sensitivity remains outstanding.
 ## D011. Reconciliation Sensitivity Analysis
 
 Following the reconciliation of the frequency and
@@ -228,3 +229,150 @@ sensitivity of the fitted models to their treatment
 will be investigated using training data.
 
 Status: Implemented for descriptive portfolio analysis.
+
+## D012. Experimental Data Partitioning
+
+The original frequency dataset was divided into
+training, validation and test populations containing
+474,609, 101,702 and 101,702 policies, respectively.
+
+The partition was established using the original
+policy identifiers before applying the eligibility
+requirements of the primary modelling population.
+
+This ensures that the same policy can be assigned
+consistently under alternative reconciliation assumptions.
+
+Five cross-validation folds were also established
+within the training population.
+
+The assignments were recorded using a deterministic
+procedure and a SHA-256 checksum. Reversing the order
+of the original policy identifiers was found to have
+no effect on the resulting assignments.
+
+Following reconciliation, the training modelling
+population contained 468,308 policies, representing
+247,727.014967 policy-years of exposure.
+
+The corresponding 18,639 recorded claims accounted
+for EUR 41,246,076.94 in recorded losses.
+
+Status: Implemented and verified.
+
+## D013. Investigation of Selection Bias
+
+Of the 23,851 training policies with positive reported
+claim counts, 6,301 had no corresponding recorded
+severity observations.
+
+This represents approximately 26.42% of the policies
+with positive reported claim counts.
+
+Differences were identified between the characteristics
+of policies with and without recorded severity
+observations.
+
+In particular, differences were observed in vehicle age,
+exposure, bonus-malus and driver age.
+
+A logistic regression model was fitted as a diagnostic
+to investigate whether the availability of severity
+observations could be explained using the available
+risk characteristics.
+
+The cross-validation area under the ROC curve was
+approximately 0.7594.
+
+The corresponding Brier score was approximately
+0.1568, compared with 0.1944 under the constant
+prediction benchmark.
+
+These results suggest that the availability of recorded
+severity observations is associated with the observed
+risk characteristics.
+
+However, the analysis does not establish the mechanism
+responsible for the missing severity observations.
+
+Vehicle brand B12 was also disproportionately represented
+among policies with unresolved claim amounts.
+
+Therefore, the results for this group and the sensitivity
+of the models to alternative reconciliation assumptions
+will be investigated separately.
+
+The diagnostic results do not provide sufficient evidence
+to justify the imputation of unobserved claim amounts.
+
+Status: Training investigation implemented.
+Fitted-model sensitivity remains outstanding.
+
+## D014. Treatment of Large Claim Amounts
+
+The 99.5th percentile of the positive training claim
+amounts was approximately EUR 32,053.61.
+
+A total of 94 recorded claims exceeded this threshold.
+
+The corresponding excess losses amounted to approximately
+EUR 10,426,474.18, representing 25.28% of the total
+recorded training losses.
+
+Capping the observed claim amounts without accounting
+for these excess losses would therefore result in a
+substantial reduction in the estimated annual loss cost.
+
+Under the constant loading method, an annual amount
+of approximately EUR 42.09 will be allocated to the
+policies.
+
+An alternative loading proportional to predicted claim
+frequency was also implemented.
+
+Both allocation methods were verified using the
+constant training prediction benchmark.
+
+The resulting annual predicted loss cost under both
+methods was approximately EUR 166.50, corresponding
+to the original recorded training loss cost.
+
+The constant loading method will be used for the
+primary analysis.
+
+The frequency-linked loading, 99th percentile threshold
+and uncapped claim amounts will be considered through
+sensitivity analysis.
+
+Status: Implemented and verified for the training
+prediction benchmark.
+
+## D015. Establishment of the Experimental Protocol
+
+The experimental protocol was established before
+fitting the principal pricing models.
+
+The modelling objectives, eligible population,
+partitioning procedure, model comparison criteria
+and treatment of large losses are recorded in
+EXPERIMENTAL_PROTOCOL.md.
+
+The primary evaluation measure is exposure-weighted
+mean Tweedie deviance with a power parameter of 1.5.
+
+Paired bootstrap resampling will be used to investigate
+uncertainty in the relative differences between
+model performances.
+
+The acceptance criteria were established before
+validation to reduce the possibility of selecting
+criteria in response to the observed model results.
+
+The complexity and interpretability of the resulting
+models will also be considered when determining
+whether a change in the tariff can be justified.
+
+All 306 automated test assertions passed following
+the implementation of the experimental framework.
+
+Status: Accepted prior to pricing model fitting.
