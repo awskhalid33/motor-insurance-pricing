@@ -376,3 +376,69 @@ All 306 automated test assertions passed following
 the implementation of the experimental framework.
 
 Status: Accepted prior to pricing model fitting.
+
+## D016. Reference Tariff and Cross-Validation
+
+The constructed reference tariff was fitted using a
+Poisson generalised linear model, with driver-age and
+vehicle-power bands as explanatory variables.
+
+The logarithm of policy exposure was included as an
+offset. Claim severity was estimated separately using
+the mean capped training claim amount.
+
+Drivers under 25 exhibited a substantially higher
+observed annual claim frequency and recorded loss cost
+than the remaining driver-age groups.
+
+A considerable proportion of the recorded losses for
+this group was attributable to amounts exceeding
+the primary large-loss threshold.
+
+Holding vehicle power constant, the estimated annual
+claim frequency for drivers aged 65 and above was
+approximately 62.71% lower than that of drivers
+under 25.
+
+The estimated Pearson dispersion was approximately
+1.834, suggesting that the variance of the observed
+claim counts exceeded that assumed by the Poisson
+model.
+
+The reference tariff reduced the in-sample Tweedie
+deviance from 86.8843 to 84.7061.
+
+Five-fold cross-validation was subsequently conducted
+using the frozen training assignments.
+
+The combined out-of-fold Tweedie deviance was 84.8875,
+compared with 87.2426 under the corresponding constant
+prediction benchmark.
+
+This represents a relative improvement of approximately
+2.70%.
+
+Although an improvement was observed in each fold,
+approximately 80.73% of the exposure-weighted reduction
+in deviance was attributable to the first fold.
+
+The first fold contained the largest recorded training
+claim, amounting to approximately EUR 4.075 million.
+
+Excluding this fold from an additional diagnostic
+calculation reduced the estimated relative improvement
+to approximately 0.69%.
+
+The combined actual-to-expected ratio was approximately
+0.99994. However, considerable variation was observed
+between the individual folds.
+
+All five folds will be retained in the primary analysis.
+
+The sensitivity of model performance to the treatment
+of large claim amounts will be investigated further
+when comparing the principal pricing models.
+
+Status: Implemented and verified through training
+cross-validation. Independent validation remains
+outstanding.

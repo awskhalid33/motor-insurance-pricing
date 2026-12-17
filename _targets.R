@@ -12,6 +12,12 @@ source("R/split_manifest.R")
 source("R/model_population.R")
 source("R/selection_bias.R")
 source("R/large_losses.R")
+source("R/model_evaluation.R")
+source("R/risk_cost.R")
+source("R/reference_tariff.R")
+source("R/reference_validation.R")
+source("R/training_exploration.R")
+source("R/reference_reporting.R")
 list(
 
     # Read the modelling assumptions
@@ -184,6 +190,87 @@ list(
         export_experimental_tables(
             selection_bias,
             large_loss_analysis,
+            config$paths$tables
+        ),
+        format = "file"
+    ),
+
+    # Investigate training experience by risk characteristic
+    tar_target(
+        training_rating_factors,
+        analyse_training_rating_factors(
+            training_data,
+            config,
+            large_loss_analysis
+        )
+    ),
+
+    tar_target(
+        training_rating_tables,
+        export_training_rating_factors(
+            training_rating_factors,
+            config$paths$tables
+        ),
+        format = "file"
+    ),
+
+    tar_target(
+        training_rating_figures,
+        export_training_rating_figures(
+            training_rating_factors,
+            config$paths$figures
+        ),
+        format = "file"
+    ),
+
+    # Fit the constructed reference tariff
+    tar_target(
+        reference_tariff,
+        {
+            primary <- large_loss_analysis$full_training[
+                large_loss_analysis$full_training$Probability ==
+                    config$large_losses$primary_quantile,
+                ,
+                drop = FALSE
+            ]
+
+            stopifnot(nrow(primary) == 1L)
+
+            fit_reference_tariff(
+                training_data$eligible,
+                training_data$severity,
+                primary$Threshold
+            )
+        }
+    ),
+
+    # Summarise the fitted training model
+    tar_target(
+        reference_training_summary,
+        summarise_reference_tariff(
+            reference_tariff,
+            training_data,
+            config
+        )
+    ),
+
+    # Evaluate the reference tariff across the training folds
+    tar_target(
+        reference_cross_validation,
+        cross_validate_reference_tariff(
+            training_data,
+            config,
+            large_loss_analysis
+        )
+    ),
+
+    # Retain the aggregate modelling results
+    tar_target(
+        reference_tables,
+        export_reference_results(
+            reference_training_summary,
+            reference_cross_validation,
+            training_data,
             config$paths$tables
         ),
         format = "file"
