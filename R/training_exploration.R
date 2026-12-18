@@ -1,56 +1,6 @@
-# Investigate the training experience by risk characteristic
-analyse_training_rating_factors <- function(
-    training,
-    config,
-    large_losses
-) {
+# Establish the initial descriptive rating groups
+initial_rating_groups <- function(policies) {
 
-    policies <- training$eligible
-    claims <- training$severity
-
-    # Select the primary large-loss treatment
-    primary <- large_losses$full_training[
-        large_losses$full_training$Probability ==
-            config$large_losses$primary_quantile,
-        ,
-        drop = FALSE
-    ]
-
-    stopifnot(nrow(primary) == 1L)
-
-    threshold <- primary$Threshold
-
-    # Aggregate capped claim amounts without duplicating exposure
-    claim_index <- match(
-        claims$IDpol,
-        policies$IDpol
-    )
-
-    stopifnot(!anyNA(claim_index))
-
-    capped_amounts <- rowsum(
-        pmin(claims$ClaimAmount, threshold),
-        group = claim_index,
-        reorder = FALSE
-    )
-
-    policies$CappedLoss <- 0
-
-    policies$CappedLoss[
-        as.integer(rownames(capped_amounts))
-    ] <- capped_amounts[, 1]
-
-    stopifnot(
-        isTRUE(all.equal(
-            sum(policies$CappedLoss),
-            primary$CappedLoss
-        )),
-        sum(policies$ModelCount) == nrow(claims),
-        all(policies$CappedLoss <= policies$ModelLoss + 0.000001),
-        all(policies$Exposure > 0)
-    )
-
-    # Establish descriptive risk groups
     rating <- reference_rating_data(policies)
 
     groups <- list(
@@ -106,6 +56,64 @@ analyse_training_rating_factors <- function(
 
         Region = policies$Region
     )
+
+    groups
+}
+
+# Investigate the training experience by risk characteristic
+analyse_training_rating_factors <- function(
+    training,
+    config,
+    large_losses
+) {
+
+    policies <- training$eligible
+    claims <- training$severity
+
+    # Select the primary large-loss treatment
+    primary <- large_losses$full_training[
+        large_losses$full_training$Probability ==
+            config$large_losses$primary_quantile,
+        ,
+        drop = FALSE
+    ]
+
+    stopifnot(nrow(primary) == 1L)
+
+    threshold <- primary$Threshold
+
+    # Aggregate capped claim amounts without duplicating exposure
+    claim_index <- match(
+        claims$IDpol,
+        policies$IDpol
+    )
+
+    stopifnot(!anyNA(claim_index))
+
+    capped_amounts <- rowsum(
+        pmin(claims$ClaimAmount, threshold),
+        group = claim_index,
+        reorder = FALSE
+    )
+
+    policies$CappedLoss <- 0
+
+    policies$CappedLoss[
+        as.integer(rownames(capped_amounts))
+    ] <- capped_amounts[, 1]
+
+    stopifnot(
+        isTRUE(all.equal(
+            sum(policies$CappedLoss),
+            primary$CappedLoss
+        )),
+        sum(policies$ModelCount) == nrow(claims),
+        all(policies$CappedLoss <= policies$ModelLoss + 0.000001),
+        all(policies$Exposure > 0)
+    )
+
+    # Establish descriptive risk groups
+    groups <- initial_rating_groups(policies)
 
     # Calculate the actuarial quantities within each group
     summarise_factor <- function(group, name) {

@@ -18,6 +18,18 @@ source("R/reference_tariff.R")
 source("R/reference_validation.R")
 source("R/training_exploration.R")
 source("R/reference_reporting.R")
+source("R/model_calibration.R")
+source("R/actuarial_splines.R")
+source("R/actuarial_tariff.R")
+source("R/actuarial_validation.R")
+source("R/actuarial_selection.R")
+source("R/actuarial_diagnostics.R")
+source("R/actuarial_reporting.R")
+source("R/actuarial_sensitivity.R")
+source("R/m1_glm_checks.R")
+source("R/m1_exposure.R")
+source("R/m1_diagnostic_figures.R")
+
 list(
 
     # Read the modelling assumptions
@@ -272,6 +284,176 @@ list(
             reference_cross_validation,
             training_data,
             config$paths$tables
+        ),
+        format = "file"
+    ),
+
+    # Compare the predefined conventional actuarial models
+    tar_target(
+        actuarial_candidates,
+        compare_actuarial_candidates(
+            training_data,
+            config,
+            large_loss_analysis,
+            reference_cross_validation
+        )
+    ),
+
+    # Fit the provisionally selected actuarial tariff
+    tar_target(
+        actuarial_tariff,
+        {
+            selected <- actuarial_candidates$preferred
+
+            primary <- large_loss_analysis$full_training[
+                large_loss_analysis$full_training$Probability ==
+                    config$large_losses$primary_quantile,
+                ,
+                drop = FALSE
+            ]
+
+            stopifnot(nrow(primary) == 1L)
+
+            fit_actuarial_tariff(
+                training_data$eligible,
+                training_data$severity,
+                primary$Threshold,
+                selected$Geography,
+                selected$Transformation
+            )
+        }
+    ),
+
+    # Summarise the fitted statistical models
+    tar_target(
+        actuarial_training_summary,
+        summarise_actuarial_tariff(
+            actuarial_tariff,
+            training_data,
+            config
+        )
+    ),
+
+    # Investigate frequency and severity contributions
+    tar_target(
+        actuarial_components,
+        analyse_actuarial_components(
+            actuarial_candidates,
+            reference_cross_validation,
+            config
+        )
+    ),
+
+    # Investigate risk-group calibration
+    tar_target(
+        actuarial_calibration,
+        analyse_actuarial_calibration(
+            actuarial_candidates,
+            reference_cross_validation,
+            training_data,
+            config
+        )
+    ),
+
+    # Investigate the concentration of predictive improvement
+    tar_target(
+        actuarial_fold_influence,
+        analyse_actuarial_fold_influence(
+            actuarial_candidates
+        )
+    ),
+
+    # Export the aggregate actuarial modelling results
+    tar_target(
+        actuarial_tables,
+        export_actuarial_results(
+            actuarial_candidates,
+            actuarial_training_summary,
+            actuarial_components,
+            actuarial_calibration,
+            actuarial_fold_influence,
+            config$paths$tables
+        ),
+        format = "file"
+    ),
+
+    # Investigate alternative large-loss assumptions
+    tar_target(
+        actuarial_sensitivity,
+        analyse_actuarial_sensitivity(
+            training_data,
+            config,
+            actuarial_candidates,
+            large_loss_analysis
+        )
+    ),
+
+    # Export the aggregate sensitivity results
+    tar_target(
+        actuarial_sensitivity_tables,
+        {
+            tables <- actuarial_sensitivity
+
+            paths <- file.path(
+                config$paths$tables,
+                paste0(
+                    "actuarial_sensitivity_",
+                    names(tables),
+                    ".csv"
+                )
+            )
+
+            dir.create(
+                config$paths$tables,
+                recursive = TRUE,
+                showWarnings = FALSE
+            )
+
+            for (i in seq_along(tables)) {
+
+                write.csv(
+                    tables[[i]],
+                    paths[i],
+                    row.names = FALSE
+                )
+            }
+
+            stopifnot(all(file.exists(paths)))
+
+            paths
+        },
+        format = "file"
+    ),
+
+    # Assess the fitted GLMs and frequency calibration by observed exposure
+    tar_target(
+        m1_glm_diagnostics,
+        diagnose_m1_glms(
+            training_data, actuarial_tariff, config,
+            initial_rating_groups(training_data$eligible)
+        )
+    ),
+
+    tar_target(
+        m1_exposure_cv,
+        m1_exposure_tables(
+            training_data$eligible,
+            m1_expected_claims(training_data, actuarial_candidates, config)
+        )
+    ),
+
+    tar_target(
+        m1_diagnostic_tables,
+        export_m1_diagnostic_tables(
+            m1_glm_diagnostics, m1_exposure_cv, config$paths$tables
+        ),
+        format = "file"
+    ),
+
+    tar_target(
+        m1_diagnostic_figures,
+        export_m1_diagnostic_figures(
+            m1_glm_diagnostics, m1_exposure_cv, config$paths$figures
         ),
         format = "file"
     )

@@ -442,3 +442,97 @@ when comparing the principal pricing models.
 Status: Implemented and verified through training
 cross-validation. Independent validation remains
 outstanding.
+
+## D017. Candidate Specifications for the Actuarial Tariff
+
+Two alternative geographical specifications will
+initially be considered for the conventional actuarial
+tariff, using either area or population density.
+
+These characteristics are investigated separately
+because their grouped representations may contain
+redundant information.
+
+Grouped transformations will be compared with natural
+cubic spline transformations for driver age, vehicle
+age and bonus-malus.
+
+Population density will be logarithmically transformed
+in the corresponding spline specification.
+
+The proposed internal knots are established before
+cross-validation. Boundary knots will be calculated
+from the corresponding fitting population.
+
+Spline predictions outside the observed fitting range
+will use the nearest fitted boundary value.
+
+The candidate specifications will initially be ranked
+using their combined out-of-fold Tweedie deviance.
+
+Where the deviance of a grouped specification is
+within 0.5% of the best candidate, preference will
+ordinarily be given to the grouped specification.
+
+Component deviances, calibration, fold-level stability
+and statistical diagnostics will also be considered
+before confirming the conventional actuarial tariff.
+
+Status: Candidate specifications established before
+training cross-validation.
+
+## D018. Selection of the Conventional Actuarial Tariff
+
+The grouped specification using area was retained as M1.
+The out-of-fold mean Tweedie deviance decreased from
+84.8875 for M0 to 81.7957 for M1, a reduction of 3.64%.
+
+The 99.5th percentile cap and constant annual excess
+allowance were retained for the primary comparison.
+The frequency-linked allowance and uncapped specification
+were retained as sensitivity analyses.
+
+The largest claim was included in the primary analysis.
+When its amount was set to zero for scoring purposes,
+the improvement over M0 decreased to 3.35%. The models
+were not refitted for this calculation.
+
+Status: Retained for independent validation.
+
+## D019. Convergence of the Uncapped Severity Model
+
+The uncapped Gamma model failed to converge within 100
+iterations when folds 3 and 5 were assessed. This was
+identified during the training sensitivity analysis.
+
+An auxiliary Poisson fit with a unit response, the
+negative design matrix and the logarithm of the claim
+amount as an offset was used to obtain starting values.
+The Gamma model was then fitted using these values.
+
+Both retries converged. The original observations, model
+specification and fold assignments were retained. The
+primary predictions were reproduced.
+
+Status: Implemented during training sensitivity analysis.
+
+## D020. Claim Frequency by Observed Exposure Period
+
+For policies with exposure of up to six months, 5,942
+claims were recorded compared with 4,549.42 expected.
+For longer exposures, 12,697 claims were recorded
+compared with 14,090.55 expected.
+
+The direction of the discrepancy within each exposure
+band was consistent across all five assessment folds.
+The cause of this relationship could not be established.
+
+Realised exposure may be unavailable at quotation.
+The logarithmic exposure offset was retained and
+realised duration was excluded from the rating factors.
+The same exposure groups will be examined when comparing
+the subsequent pricing models.
+
+Further results are given in [the M1 training review](reports/m1_training_review.md).
+
+Status: Limitation recorded before fitting M2.
