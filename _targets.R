@@ -48,6 +48,8 @@ source("R/m2_shap.R")
 
 source("R/m3_screen.R")
 
+source("R/m3_review.R")
+
 list(
 
     # Read the modelling assumptions
@@ -976,6 +978,35 @@ list(
     tar_target(
         m3_screen_tables,
         export_m3_screen(m3_screen, config$paths$tables),
+        format = "file"
+    ),
+
+    # Assess the frequency interaction with fixed out-of-fold predictions.
+    tar_target(
+        m3_f_training,
+        m3_f_inputs(
+            training_data, actuarial_candidates, config, m3_screen,
+            list(m3_screen_fold_1, m3_screen_fold_2, m3_screen_fold_3,
+                 m3_screen_fold_4, m3_screen_fold_5),
+            m1_expected_claims(training_data, actuarial_candidates, config)
+        )
+    ),
+
+    tar_target(
+        m3_f_diagnostics,
+        m3_f_review(training_data, m3_f_training,
+                    initial_rating_groups(training_data$eligible), config)
+    ),
+
+    tar_target(
+        m3_f_intervals,
+        m3_f_bootstrap(m3_f_training$scores, config$evaluation$bootstrap_iterations,
+                       config$evaluation$confidence_level, config$project$seed)
+    ),
+
+    tar_target(
+        m3_f_tables,
+        export_m3_f_review(m3_f_diagnostics, m3_f_intervals, config$paths$tables),
         format = "file"
     )
 )
