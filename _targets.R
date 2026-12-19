@@ -40,6 +40,8 @@ source("R/m2_severity.R")
 
 source("R/m2_sensitivity.R")
 
+source("R/m2_diagnostics.R")
+
 list(
 
     # Read the modelling assumptions
@@ -861,6 +863,22 @@ list(
     tar_target(
         m2_sensitivity_tables,
         export_m2_sensitivity(m2_sensitivity, config$paths$tables),
+        format = "file"
+    ),
+
+    # Compare primary M1 and M2 calibration on the training folds.
+    tar_target(
+        m2_diagnostics,
+        m2_training_diagnostics(
+            training_data, actuarial_candidates, m2_training_cv, config,
+            initial_rating_groups(training_data$eligible),
+            m1_expected_claims(training_data, actuarial_candidates, config)
+        )
+    ),
+
+    tar_target(
+        m2_diagnostic_tables,
+        export_m2_diagnostics(m2_diagnostics, config$paths$tables),
         format = "file"
     )
 )
