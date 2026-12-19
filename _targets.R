@@ -56,6 +56,8 @@ source("R/validation.R")
 
 source("R/commercial_validation.R")
 
+source("R/commercial_impact.R")
+
 list(
 
     # Read the modelling assumptions
@@ -1109,6 +1111,25 @@ list(
     tar_target(
         commercial_validation_tables,
         commercial_export(commercial_validation, config$paths$tables),
+        format = "file"
+    ),
+
+    # Compare validation premium movements and large-claim influence.
+    tar_target(
+        commercial_validation_impact,
+        commercial_impact(validation_scored, commercial_assumptions, commercial_validation)
+    ),
+
+    tar_target(
+        commercial_impact_tables,
+        commercial_export(commercial_validation_impact, config$paths$tables),
+        format = "file"
+    ),
+
+    tar_target(
+        commercial_review_figure,
+        plot_commercial_review(validation_double_lift, commercial_validation_impact,
+                               config$paths$figures),
         format = "file"
     )
 )
