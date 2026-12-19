@@ -1,0 +1,2 @@
+"Candidate","max_depth","min_child_weight","Policies","Exposure","Claims","ExpectedClaims","ActualExpectedRatio","FrequencyDeviance","MedianRounds","ReachedLimit","BestAtLimit"
+"C06",4,10,468308,247727.014967217,18639,18639.7429658675,0.999960140766489,0.456535628766229,588,3,0

@@ -30,6 +30,12 @@ source("R/m1_glm_checks.R")
 source("R/m1_exposure.R")
 source("R/m1_diagnostic_figures.R")
 
+source("R/model_predictors.R")
+source("R/m2_design.R")
+source("R/m2_frequency.R")
+
+source("R/m2_frequency_search.R")
+
 list(
 
     # Read the modelling assumptions
@@ -455,6 +461,177 @@ list(
         export_m1_diagnostic_figures(
             m1_glm_diagnostics, m1_exposure_cv, config$paths$figures
         ),
+        format = "file"
+    ),
+
+    # First scheduled frequency fit. Retain this result for the full search.
+    tar_target(
+        m2_frequency_c01_f1,
+        m2_frequency_fold(training_data, config, "C01", 1L)
+    ),
+
+    # Complete the remaining frequency rotations.
+    tar_target(
+        m2_frequency_c01_f2,
+        m2_frequency_fold(training_data, config, "C01", 2L)
+    ),
+    tar_target(
+        m2_frequency_c01_f3,
+        m2_frequency_fold(training_data, config, "C01", 3L)
+    ),
+    tar_target(
+        m2_frequency_c01_f4,
+        m2_frequency_fold(training_data, config, "C01", 4L)
+    ),
+    tar_target(
+        m2_frequency_c01_f5,
+        m2_frequency_fold(training_data, config, "C01", 5L)
+    ),
+    tar_target(
+        m2_frequency_c02_f1,
+        m2_frequency_fold(training_data, config, "C02", 1L)
+    ),
+    tar_target(
+        m2_frequency_c02_f2,
+        m2_frequency_fold(training_data, config, "C02", 2L)
+    ),
+    tar_target(
+        m2_frequency_c02_f3,
+        m2_frequency_fold(training_data, config, "C02", 3L)
+    ),
+    tar_target(
+        m2_frequency_c02_f4,
+        m2_frequency_fold(training_data, config, "C02", 4L)
+    ),
+    tar_target(
+        m2_frequency_c02_f5,
+        m2_frequency_fold(training_data, config, "C02", 5L)
+    ),
+    tar_target(
+        m2_frequency_c03_f1,
+        m2_frequency_fold(training_data, config, "C03", 1L)
+    ),
+    tar_target(
+        m2_frequency_c03_f2,
+        m2_frequency_fold(training_data, config, "C03", 2L)
+    ),
+    tar_target(
+        m2_frequency_c03_f3,
+        m2_frequency_fold(training_data, config, "C03", 3L)
+    ),
+    tar_target(
+        m2_frequency_c03_f4,
+        m2_frequency_fold(training_data, config, "C03", 4L)
+    ),
+    tar_target(
+        m2_frequency_c03_f5,
+        m2_frequency_fold(training_data, config, "C03", 5L)
+    ),
+    tar_target(
+        m2_frequency_c04_f1,
+        m2_frequency_fold(training_data, config, "C04", 1L)
+    ),
+    tar_target(
+        m2_frequency_c04_f2,
+        m2_frequency_fold(training_data, config, "C04", 2L)
+    ),
+    tar_target(
+        m2_frequency_c04_f3,
+        m2_frequency_fold(training_data, config, "C04", 3L)
+    ),
+    tar_target(
+        m2_frequency_c04_f4,
+        m2_frequency_fold(training_data, config, "C04", 4L)
+    ),
+    tar_target(
+        m2_frequency_c04_f5,
+        m2_frequency_fold(training_data, config, "C04", 5L)
+    ),
+    tar_target(
+        m2_frequency_c05_f1,
+        m2_frequency_fold(training_data, config, "C05", 1L)
+    ),
+    tar_target(
+        m2_frequency_c05_f2,
+        m2_frequency_fold(training_data, config, "C05", 2L)
+    ),
+    tar_target(
+        m2_frequency_c05_f3,
+        m2_frequency_fold(training_data, config, "C05", 3L)
+    ),
+    tar_target(
+        m2_frequency_c05_f4,
+        m2_frequency_fold(training_data, config, "C05", 4L)
+    ),
+    tar_target(
+        m2_frequency_c05_f5,
+        m2_frequency_fold(training_data, config, "C05", 5L)
+    ),
+    tar_target(
+        m2_frequency_c06_f1,
+        m2_frequency_fold(training_data, config, "C06", 1L)
+    ),
+    tar_target(
+        m2_frequency_c06_f2,
+        m2_frequency_fold(training_data, config, "C06", 2L)
+    ),
+    tar_target(
+        m2_frequency_c06_f3,
+        m2_frequency_fold(training_data, config, "C06", 3L)
+    ),
+    tar_target(
+        m2_frequency_c06_f4,
+        m2_frequency_fold(training_data, config, "C06", 4L)
+    ),
+    tar_target(
+        m2_frequency_c06_f5,
+        m2_frequency_fold(training_data, config, "C06", 5L)
+    ),
+
+    # Select the candidate using the pooled assessment predictions.
+    tar_target(
+        m2_frequency_search,
+        summarise_m2_frequency(
+            list(
+                m2_frequency_c01_f1,
+                m2_frequency_c01_f2,
+                m2_frequency_c01_f3,
+                m2_frequency_c01_f4,
+                m2_frequency_c01_f5,
+                m2_frequency_c02_f1,
+                m2_frequency_c02_f2,
+                m2_frequency_c02_f3,
+                m2_frequency_c02_f4,
+                m2_frequency_c02_f5,
+                m2_frequency_c03_f1,
+                m2_frequency_c03_f2,
+                m2_frequency_c03_f3,
+                m2_frequency_c03_f4,
+                m2_frequency_c03_f5,
+                m2_frequency_c04_f1,
+                m2_frequency_c04_f2,
+                m2_frequency_c04_f3,
+                m2_frequency_c04_f4,
+                m2_frequency_c04_f5,
+                m2_frequency_c05_f1,
+                m2_frequency_c05_f2,
+                m2_frequency_c05_f3,
+                m2_frequency_c05_f4,
+                m2_frequency_c05_f5,
+                m2_frequency_c06_f1,
+                m2_frequency_c06_f2,
+                m2_frequency_c06_f3,
+                m2_frequency_c06_f4,
+                m2_frequency_c06_f5
+            ),
+            training_data,
+            config
+        )
+    ),
+
+    tar_target(
+        m2_frequency_tables,
+        export_m2_frequency(m2_frequency_search, config$paths$tables),
         format = "file"
     )
 )
