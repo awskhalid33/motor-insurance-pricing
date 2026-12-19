@@ -50,6 +50,8 @@ source("R/m3_screen.R")
 
 source("R/m3_review.R")
 
+source("R/m3_final.R")
+
 list(
 
     # Read the modelling assumptions
@@ -1007,6 +1009,30 @@ list(
     tar_target(
         m3_f_tables,
         export_m3_f_review(m3_f_diagnostics, m3_f_intervals, config$paths$tables),
+        format = "file"
+    ),
+
+    # Fit the frequency interaction on all eligible training policies.
+    tar_target(
+        m3_tariff,
+        fit_m3_tariff(training_data, actuarial_tariff, config)
+    ),
+
+    tar_target(
+        m3_training_summary,
+        m3_training_report(training_data, m3_tariff, actuarial_tariff,
+                           m3_screen, m3_f_diagnostics)
+    ),
+
+    tar_target(
+        m3_training_tables,
+        export_m3_training(m3_training_summary, config$paths$tables),
+        format = "file"
+    ),
+
+    tar_target(
+        m3_training_figure,
+        plot_m3_cells(m3_training_summary, config$paths$figures),
         format = "file"
     )
 )
