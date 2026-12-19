@@ -18,4 +18,5 @@ Imports:
     digest,
     knitr,
     rmarkdown,
-    jsonlite
+    jsonlite,
+    xgboost
