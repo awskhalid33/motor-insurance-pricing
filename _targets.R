@@ -42,6 +42,8 @@ source("R/m2_sensitivity.R")
 
 source("R/m2_diagnostics.R")
 
+source("R/m2_final.R")
+
 list(
 
     # Read the modelling assumptions
@@ -879,6 +881,23 @@ list(
     tar_target(
         m2_diagnostic_tables,
         export_m2_diagnostics(m2_diagnostics, config$paths$tables),
+        format = "file"
+    ),
+
+    # Refit both selected M2 components on training records only.
+    tar_target(
+        m2_tariff,
+        fit_m2_tariff(training_data, config, m2_frequency_search, m2_severity_search)
+    ),
+
+    tar_target(
+        m2_training_summary,
+        summarise_m2_training(training_data, m2_tariff)
+    ),
+
+    tar_target(
+        m2_training_tables,
+        export_m2_training(m2_training_summary, config$paths$tables),
         format = "file"
     )
 )

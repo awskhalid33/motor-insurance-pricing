@@ -1,0 +1,3 @@
+"Component","Candidate","MaxDepth","MinChildWeight","Rounds","Rows","Columns","Seed","XGBoost"
+"Frequency","C06",4,10,588,468308,46,42,"3.2.1.1"
+"CappedSeverity","C03",3,100,25,18639,46,42,"3.2.1.1"
