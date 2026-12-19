@@ -38,6 +38,8 @@ source("R/m2_frequency_search.R")
 
 source("R/m2_severity.R")
 
+source("R/m2_sensitivity.R")
+
 list(
 
     # Read the modelling assumptions
@@ -809,6 +811,56 @@ list(
     tar_target(
         m2_severity_tables,
         export_m2_severity(m2_severity_search, m2_training_cv, config$paths$tables),
+        format = "file"
+    ),
+
+    # Repeat the comparison under the alternative large-loss treatments.
+    tar_target(
+        m2_sensitivity_f1,
+        m2_sensitivity_fold(
+            training_data, config, m2_frequency_search,
+            m2_severity_search, m2_training_cv, 1L
+        )
+    ),
+    tar_target(
+        m2_sensitivity_f2,
+        m2_sensitivity_fold(
+            training_data, config, m2_frequency_search,
+            m2_severity_search, m2_training_cv, 2L
+        )
+    ),
+    tar_target(
+        m2_sensitivity_f3,
+        m2_sensitivity_fold(
+            training_data, config, m2_frequency_search,
+            m2_severity_search, m2_training_cv, 3L
+        )
+    ),
+    tar_target(
+        m2_sensitivity_f4,
+        m2_sensitivity_fold(
+            training_data, config, m2_frequency_search,
+            m2_severity_search, m2_training_cv, 4L
+        )
+    ),
+    tar_target(
+        m2_sensitivity_f5,
+        m2_sensitivity_fold(
+            training_data, config, m2_frequency_search,
+            m2_severity_search, m2_training_cv, 5L
+        )
+    ),
+    tar_target(
+        m2_sensitivity,
+        summarise_m2_sensitivity(
+            list(m2_sensitivity_f1, m2_sensitivity_f2, m2_sensitivity_f3,
+                 m2_sensitivity_f4, m2_sensitivity_f5),
+            training_data, actuarial_sensitivity, m2_training_cv, config
+        )
+    ),
+    tar_target(
+        m2_sensitivity_tables,
+        export_m2_sensitivity(m2_sensitivity, config$paths$tables),
         format = "file"
     )
 )
