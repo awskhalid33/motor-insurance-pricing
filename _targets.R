@@ -58,6 +58,8 @@ source("R/commercial_validation.R")
 
 source("R/commercial_impact.R")
 
+source("R/uk_renewal.R")
+
 list(
 
     # Read the modelling assumptions
@@ -1130,6 +1132,23 @@ list(
         commercial_review_figure,
         plot_commercial_review(validation_double_lift, commercial_validation_impact,
                                config$paths$figures),
+        format = "file"
+    ),
+
+    # Synthetic UK example independent of the French pricing models.
+    tar_target(
+        uk_renewal_inputs,
+        renewal_example()
+    ),
+
+    tar_target(
+        uk_renewal_control,
+        renewal_control(uk_renewal_inputs)
+    ),
+
+    tar_target(
+        uk_renewal_tables,
+        renewal_export(uk_renewal_control, config$paths$tables),
         format = "file"
     )
 )

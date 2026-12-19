@@ -1,0 +1,11 @@
+"Case","Original","Compared","Fallback","Matches","ProposedPence","ENBPPence","Status","RevisedPence","ReductionPence"
+"UK01","Web","Web",FALSE,1,48000,50000,"Below",48000,0
+"UK02","Phone","Phone",FALSE,1,50000,50000,"Equal",50000,0
+"UK03","Web","Web",FALSE,1,53500,50000,"Above",50000,3500
+"UK04","PCW-A","PCW-A",FALSE,1,50001,50000,"Above",50000,1
+"UK05","Web","Web",FALSE,1,50000,48500,"Above",48500,1500
+"UK06","PCW-B","PCW-B",FALSE,1,56000,56000,"Equal",56000,0
+"UK07","Legacy","Web",TRUE,1,52000,50500,"Above",50500,1500
+"UK08","Unknown","Web",TRUE,1,47500,48000,"Below",47500,0
+"UK09","PCW-A","PCW-A",FALSE,0,59000,NA,"ReviewMismatch",NA,NA
+"UK10","Phone","Phone",FALSE,0,60000,NA,"ReviewMissing",NA,NA
