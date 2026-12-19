@@ -36,6 +36,8 @@ source("R/m2_frequency.R")
 
 source("R/m2_frequency_search.R")
 
+source("R/m2_severity.R")
+
 list(
 
     # Read the modelling assumptions
@@ -632,6 +634,181 @@ list(
     tar_target(
         m2_frequency_tables,
         export_m2_frequency(m2_frequency_search, config$paths$tables),
+        format = "file"
+    ),
+
+    # Fit the six severity candidates on the five training rotations.
+    tar_target(
+        m2_severity_c01_f1,
+        m2_severity_fold(training_data, config, "C01", 1L)
+    ),
+    tar_target(
+        m2_severity_c01_f2,
+        m2_severity_fold(training_data, config, "C01", 2L)
+    ),
+    tar_target(
+        m2_severity_c01_f3,
+        m2_severity_fold(training_data, config, "C01", 3L)
+    ),
+    tar_target(
+        m2_severity_c01_f4,
+        m2_severity_fold(training_data, config, "C01", 4L)
+    ),
+    tar_target(
+        m2_severity_c01_f5,
+        m2_severity_fold(training_data, config, "C01", 5L)
+    ),
+    tar_target(
+        m2_severity_c02_f1,
+        m2_severity_fold(training_data, config, "C02", 1L)
+    ),
+    tar_target(
+        m2_severity_c02_f2,
+        m2_severity_fold(training_data, config, "C02", 2L)
+    ),
+    tar_target(
+        m2_severity_c02_f3,
+        m2_severity_fold(training_data, config, "C02", 3L)
+    ),
+    tar_target(
+        m2_severity_c02_f4,
+        m2_severity_fold(training_data, config, "C02", 4L)
+    ),
+    tar_target(
+        m2_severity_c02_f5,
+        m2_severity_fold(training_data, config, "C02", 5L)
+    ),
+    tar_target(
+        m2_severity_c03_f1,
+        m2_severity_fold(training_data, config, "C03", 1L)
+    ),
+    tar_target(
+        m2_severity_c03_f2,
+        m2_severity_fold(training_data, config, "C03", 2L)
+    ),
+    tar_target(
+        m2_severity_c03_f3,
+        m2_severity_fold(training_data, config, "C03", 3L)
+    ),
+    tar_target(
+        m2_severity_c03_f4,
+        m2_severity_fold(training_data, config, "C03", 4L)
+    ),
+    tar_target(
+        m2_severity_c03_f5,
+        m2_severity_fold(training_data, config, "C03", 5L)
+    ),
+    tar_target(
+        m2_severity_c04_f1,
+        m2_severity_fold(training_data, config, "C04", 1L)
+    ),
+    tar_target(
+        m2_severity_c04_f2,
+        m2_severity_fold(training_data, config, "C04", 2L)
+    ),
+    tar_target(
+        m2_severity_c04_f3,
+        m2_severity_fold(training_data, config, "C04", 3L)
+    ),
+    tar_target(
+        m2_severity_c04_f4,
+        m2_severity_fold(training_data, config, "C04", 4L)
+    ),
+    tar_target(
+        m2_severity_c04_f5,
+        m2_severity_fold(training_data, config, "C04", 5L)
+    ),
+    tar_target(
+        m2_severity_c05_f1,
+        m2_severity_fold(training_data, config, "C05", 1L)
+    ),
+    tar_target(
+        m2_severity_c05_f2,
+        m2_severity_fold(training_data, config, "C05", 2L)
+    ),
+    tar_target(
+        m2_severity_c05_f3,
+        m2_severity_fold(training_data, config, "C05", 3L)
+    ),
+    tar_target(
+        m2_severity_c05_f4,
+        m2_severity_fold(training_data, config, "C05", 4L)
+    ),
+    tar_target(
+        m2_severity_c05_f5,
+        m2_severity_fold(training_data, config, "C05", 5L)
+    ),
+    tar_target(
+        m2_severity_c06_f1,
+        m2_severity_fold(training_data, config, "C06", 1L)
+    ),
+    tar_target(
+        m2_severity_c06_f2,
+        m2_severity_fold(training_data, config, "C06", 2L)
+    ),
+    tar_target(
+        m2_severity_c06_f3,
+        m2_severity_fold(training_data, config, "C06", 3L)
+    ),
+    tar_target(
+        m2_severity_c06_f4,
+        m2_severity_fold(training_data, config, "C06", 4L)
+    ),
+    tar_target(
+        m2_severity_c06_f5,
+        m2_severity_fold(training_data, config, "C06", 5L)
+    ),
+
+    # Select the candidate using the pooled assessment predictions.
+    tar_target(
+        m2_severity_search,
+        summarise_m2_severity(
+            list(
+                m2_severity_c01_f1,
+                m2_severity_c01_f2,
+                m2_severity_c01_f3,
+                m2_severity_c01_f4,
+                m2_severity_c01_f5,
+                m2_severity_c02_f1,
+                m2_severity_c02_f2,
+                m2_severity_c02_f3,
+                m2_severity_c02_f4,
+                m2_severity_c02_f5,
+                m2_severity_c03_f1,
+                m2_severity_c03_f2,
+                m2_severity_c03_f3,
+                m2_severity_c03_f4,
+                m2_severity_c03_f5,
+                m2_severity_c04_f1,
+                m2_severity_c04_f2,
+                m2_severity_c04_f3,
+                m2_severity_c04_f4,
+                m2_severity_c04_f5,
+                m2_severity_c05_f1,
+                m2_severity_c05_f2,
+                m2_severity_c05_f3,
+                m2_severity_c05_f4,
+                m2_severity_c05_f5,
+                m2_severity_c06_f1,
+                m2_severity_c06_f2,
+                m2_severity_c06_f3,
+                m2_severity_c06_f4,
+                m2_severity_c06_f5
+            ),
+            training_data,
+            config
+        )
+    ),
+
+    tar_target(
+        m2_training_cv,
+        m2_training_costs(training_data, m2_frequency_search,
+                          m2_severity_search, actuarial_candidates, config)
+    ),
+
+    tar_target(
+        m2_severity_tables,
+        export_m2_severity(m2_severity_search, m2_training_cv, config$paths$tables),
         format = "file"
     )
 )
