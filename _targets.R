@@ -52,6 +52,8 @@ source("R/m3_review.R")
 
 source("R/m3_final.R")
 
+source("R/validation.R")
+
 list(
 
     # Read the modelling assumptions
@@ -1033,6 +1035,52 @@ list(
     tar_target(
         m3_training_figure,
         plot_m3_cells(m3_training_summary, config$paths$figures),
+        format = "file"
+    ),
+
+    # Check all saved tariffs on training policies before validation.
+    tar_target(
+        validation_setup,
+        validation_preflight(training_data, config, reference_tariff, actuarial_tariff,
+                             m2_tariff, m3_tariff)
+    ),
+
+    tar_target(
+        validation_data,
+        validation_population(reconciliation, policy_split, validation_setup)
+    ),
+
+    tar_target(
+        validation_scored,
+        validation_score(validation_data, validation_setup, reference_tariff,
+                         actuarial_tariff, m2_tariff, m3_tariff)
+    ),
+
+    tar_target(
+        validation_pairs,
+        validation_comparisons(validation_scored, validation_setup)
+    ),
+
+    tar_target(
+        validation_segments,
+        validation_calibration(validation_scored, validation_setup)
+    ),
+
+    tar_target(
+        validation_double_lift,
+        validation_lift(validation_scored, validation_setup)
+    ),
+
+    tar_target(
+        validation_criteria,
+        validation_gates(validation_scored$metrics, validation_pairs,
+                         validation_segments, validation_setup$settings)
+    ),
+
+    tar_target(
+        validation_tables,
+        validation_export(validation_scored, validation_pairs, validation_segments,
+                          validation_criteria, validation_double_lift, config$paths$tables),
         format = "file"
     )
 )
