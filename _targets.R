@@ -44,6 +44,8 @@ source("R/m2_diagnostics.R")
 
 source("R/m2_final.R")
 
+source("R/m2_shap.R")
+
 list(
 
     # Read the modelling assumptions
@@ -898,6 +900,38 @@ list(
     tar_target(
         m2_training_tables,
         export_m2_training(m2_training_summary, config$paths$tables),
+        format = "file"
+    ),
+
+    # Explain the two full training models without refitting.
+    tar_target(
+        m2_shap_frequency,
+        m2_shap_component(training_data, m2_tariff, "frequency", per_fold = 1000L)
+    ),
+
+    tar_target(
+        m2_shap_severity,
+        m2_shap_component(training_data, m2_tariff, "severity")
+    ),
+
+    tar_target(
+        m2_shap_report,
+        m2_shap_summary(
+            m2_shap_frequency, m2_shap_severity,
+            m2_shap_support(training_data$eligible,
+                            initial_rating_groups(training_data$eligible))
+        )
+    ),
+
+    tar_target(
+        m2_shap_tables,
+        export_m2_shap(m2_shap_report, config$paths$tables),
+        format = "file"
+    ),
+
+    tar_target(
+        m2_shap_figure,
+        plot_m2_shap(m2_shap_report, config$paths$figures),
         format = "file"
     )
 )

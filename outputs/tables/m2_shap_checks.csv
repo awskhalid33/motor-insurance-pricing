@@ -1,0 +1,3 @@
+"Component","Rows","PairRows","Weighting","Intercept","MaxMarginError","MaxRowError","MaxAsymmetry"
+"frequency",468308,5000,"Exposure",-2.58866167068481,5.32475314685144e-06,4.70136455987813e-07,1.04308128356934e-06
+"severity",18639,18639,"Individual claim",7.41074991226196,1.72303407453001e-06,3.14903445541859e-08,4.84287738800049e-08
