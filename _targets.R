@@ -54,6 +54,8 @@ source("R/m3_final.R")
 
 source("R/validation.R")
 
+source("R/commercial_validation.R")
+
 list(
 
     # Read the modelling assumptions
@@ -1081,6 +1083,32 @@ list(
         validation_tables,
         validation_export(validation_scored, validation_pairs, validation_segments,
                           validation_criteria, validation_double_lift, config$paths$tables),
+        format = "file"
+    ),
+
+    # Illustrative premiums using only the primary validation predictions.
+    tar_target(
+        commercial_assumptions,
+        commercial_terms(config$pricing)
+    ),
+
+    tar_target(
+        commercial_validation_factors,
+        commercial_multipliers(
+            commercial_quote(validation_scored$cost, commercial_assumptions),
+            validation_scored$data$Exposure
+        )
+    ),
+
+    tar_target(
+        commercial_validation,
+        commercial_review(validation_scored, commercial_assumptions,
+                          commercial_validation_factors)
+    ),
+
+    tar_target(
+        commercial_validation_tables,
+        commercial_export(commercial_validation, config$paths$tables),
         format = "file"
     )
 )
