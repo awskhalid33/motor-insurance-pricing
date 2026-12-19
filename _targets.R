@@ -46,6 +46,8 @@ source("R/m2_final.R")
 
 source("R/m2_shap.R")
 
+source("R/m3_screen.R")
+
 list(
 
     # Read the modelling assumptions
@@ -932,6 +934,48 @@ list(
     tar_target(
         m2_shap_figure,
         plot_m2_shap(m2_shap_report, config$paths$figures),
+        format = "file"
+    ),
+
+    # Evaluate the two proposed M3 interactions on the training folds.
+    tar_target(
+        m3_screen_fold_1,
+        m3_screen_fold(training_data, 1L, config$large_losses$primary_quantile)
+    ),
+
+    tar_target(
+        m3_screen_fold_2,
+        m3_screen_fold(training_data, 2L, config$large_losses$primary_quantile)
+    ),
+
+    tar_target(
+        m3_screen_fold_3,
+        m3_screen_fold(training_data, 3L, config$large_losses$primary_quantile)
+    ),
+
+    tar_target(
+        m3_screen_fold_4,
+        m3_screen_fold(training_data, 4L, config$large_losses$primary_quantile)
+    ),
+
+    tar_target(
+        m3_screen_fold_5,
+        m3_screen_fold(training_data, 5L, config$large_losses$primary_quantile)
+    ),
+
+    tar_target(
+        m3_screen,
+        m3_screen_compare(
+            training_data, actuarial_candidates, config,
+            list(m3_screen_fold_1, m3_screen_fold_2, m3_screen_fold_3,
+                 m3_screen_fold_4, m3_screen_fold_5),
+            m1_expected_claims(training_data, actuarial_candidates, config)
+        )
+    ),
+
+    tar_target(
+        m3_screen_tables,
+        export_m3_screen(m3_screen, config$paths$tables),
         format = "file"
     )
 )
