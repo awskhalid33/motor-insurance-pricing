@@ -37,7 +37,7 @@ Seven exact amounts accounted for 43.34% of training claims. M1 uses a Gamma GLM
 
 These checks followed the final evaluation. The original predictions, test results and decision criteria remain unchanged.
 
-[Record dependence and missing claims](supplement/README.md) · [Severity diagnostics](supplement/severity/README.md)
+[Record dependence and missing claims](supplement/README.md) · [Severity diagnostics](supplement/severity/README.md) · [Risk ranking and segment loss ratios](supplement/ranking/README.md)
 
 ## Why calibration changed direction
 

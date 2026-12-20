@@ -12,10 +12,21 @@ amounts in euros. A policy identifier may occur more than once in that file.
 | [freMTPL2freq](https://www.openml.org/d/41214) | 41214 | 1 | 20649148 | 678,013 | 12 | 36,288,567 |
 | [freMTPL2sev](https://www.openml.org/d/41215) | 41215 | 1 | 20649149 | 26,639 | 2 | 376,555 |
 
+The [CASdatasets documentation](https://dutangc.github.io/CASdatasets/reference/freMTPL.html)
+and [OpenML description](https://www.openml.org/api/v1/json/data/41214)
+refer to 677,991 policies. The verified frequency file contained 678,013
+rows with distinct policy identifiers, a difference of 22. We used the
+file count for reconciliation and partitioning. The source descriptions
+do not explain the difference. Distinct identifiers may represent related risks.
+
 The [data manifest](data_manifest.yml) records the ARFF download links,
-field names, metadata locations and checksums. It lists CC0 for both
-datasets and cites Dutang, C. and Charpentier, A. (2018), *CASdatasets:
-Insurance datasets*. The repository's MIT licence applies to the project code.
+field names, metadata locations and checksums. It cites Dutang, C. and
+Charpentier, A. (2018), *CASdatasets: Insurance datasets*. The OpenML
+metadata recorded at acquisition list CC0 for both files. The
+[CASdatasets project](https://dutangc.github.io/CASdatasets/) lists
+GPL version 2 or later for the R package. These statements describe
+different materials. The repository's MIT licence covers the project
+code. The repository does not redistribute the source files.
 
 | File | SHA-256 recorded at acquisition |
 |:---|:---|
