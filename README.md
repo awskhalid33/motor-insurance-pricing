@@ -64,6 +64,8 @@ The pricing review is complete. A separate US motor claims reserving study is pl
 
 ## Reproduction
 
+An independent rebuild completed all 155 pipeline targets and reproduced all 89 top-level analytical CSV tables at byte level. The [reproducibility record](REPRODUCIBILITY.md) describes the verification procedure and its limitations.
+
 The published PDFs, [aggregate tables](outputs/tables/) and offline comparison can be reviewed without R. To rebuild the HTML reports from committed aggregates, run the following from the repository root.
 
 ```sh
