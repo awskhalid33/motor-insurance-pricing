@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor tariff comparison | Aws Khalid</title>
+<style>
+*{box-sizing:border-box}
+body{color:#242d33;background:#f6f5f2;margin:0;font:16px/1.5 Arial,sans-serif;--red:#772e40;--blue:#3d6076;--rule:#d6d4ce}
+main{margin:auto;background:white;max-width:1240px;padding:26px 5% 35px;min-height:100vh}
+header,footer,.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+header,footer{font-size:13px;color:#505b61;padding:9px 0;border-bottom:1px solid var(--rule)}
+header b,button,h2,.focus{color:var(--red)}
+h1,h2,p{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,4vw,50px);letter-spacing:-.03em;margin:23px 0 5px;line-height:1.2}
+h2{font-size:24px;margin:0 0 14px}
+p{font-size:18px;max-width:830px;margin:0 0 26px}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:5%}
+section,aside{border-top:2px solid var(--red);padding:14px 0}
+label{display:block;font-size:13px;font-weight:bold;margin:0 0 12px}
+select{display:block;width:100%;font:15px Arial;padding:8px 7px;margin-top:4px;border:1px solid #a6a7a6;border-radius:1px;background:white;color:inherit}
+button{cursor:pointer;background:white;border:none;border-bottom:1px solid currentColor;padding:0;font-size:14px}
+small,footer{font-size:13px;display:block;color:#505b61;line-height:1.48}
+footer{border-top:1px solid var(--rule);border-bottom:0;padding-top:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:10px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{color:#4d5960;font-size:12px}
+td:first-child,th:first-child{text-align:left;padding-left:1px}
+tbody tr.active{background:#f3efec}
+.scroll{overflow:auto}
+.scroll table{min-width:565px}
+.detail{margin-top:28px}
+.detail .row{align-items:center}
+.detail select{width:170px;margin:0}
+.detail td{padding:7px 1px}
+.detail td:first-child{white-space:normal}
+.total{font-weight:bold;border-top:1.5px solid #4c585f}
+#comparison{font:17px/1.4 Georgia,serif;margin:15px 0 6px}
+.track{height:5px;background:#e6e9ea;width:100%;margin-top:4px}
+.track div{height:100%;background:var(--blue)}
+.active .track div{background:var(--red)}
+@media(max-width:900px){main{padding:18px 4%}.layout{grid-template-columns:minmax(0,1fr)}.controls{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.layout{gap:10px}.detail .row{flex-wrap:wrap;gap:0;margin-bottom:10px}}
+@media print{main{padding:0}button{display:none}.layout{display:block}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.scroll{overflow:visible}}
+</style></head>
+<body><main>
+<header><b>Actuarial research</b><span>Aws Khalid &nbsp; / &nbsp; French motor liability</span></header>
+<h1>Motor tariff comparison</h1>
+<p>Compare annual premiums for an illustrative risk. Change one input at a time to examine how the four tariffs respond.</p>
+<noscript>Enable JavaScript to compare profiles.</noscript>
+<div class="layout">
+<aside><div class="row"><h2>Risk profile</h2><button id="reset">Reset</button></div>
+<div class="controls" id="inputs"></div>
+<small>Region R24 is fixed. The area selection also sets population density. All profiles assume one policy-year of exposure.</small></aside>
+<article><section><h2>Annual premium before tax</h2>
+<div class="scroll"><table aria-label="Comparison of annual premiums"><thead><tr><th>Tariff</th><th>Claims per 100¹</th><th>Severity²</th><th>Premium</th><th>vs M1</th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="comparison" aria-live="polite"></div>
+<small>¹ Expected claims per 100 policy-years. &nbsp; ² Mean capped cost per claim. All amounts are in euros.</small>
+</section>
+<section class="detail"><div class="row"><h2>Premium calculation</h2><select id="model" aria-label="Tariff to explain"></select></div>
+<table aria-label="Annual price breakdown"><tbody id="breakdown"></tbody></table>
+<small id="method"></small></section></article></div>
+<footer>Illustrative research using the frozen training fits. No tariff met the portfolio calibration requirement. These figures are unscaled and exclude tax. They do not constitute an insurance offer. All calculations run locally.</footer>
+</main>
+<script id="data" type="application/json">
+QUOTE_DATA
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent), terms=data.terms;
+const labels=["Driver age","Bonus-malus index","Vehicle age","Vehicle power class","Fuel","Vehicle brand code","Area and density per km²"];
+const models=["M0 Reference","M1 Conventional","M2 Boosted","M3 Interaction"];
+const keys=["DrivAge","BonusMalus","VehAge","VehPower","VehGas","VehBrand","Location"];
+const money=x=>x.toLocaleString("en-GB",{style:"currency",currency:"EUR"});
+const ratio=x=>(x>0?"+":"")+(100*x).toFixed(2)+"%";
+const controls=keys.map((key,i)=>{
+ const label=document.createElement("label"),s=document.createElement("select");
+ label.textContent=labels[i];s.id=key;
+ data.options[key].forEach((x,j)=>s.add(new Option(i===6?x+" · "+["30","350","3,500"][j]:x,j)));
+ label.append(s);el("inputs").append(label);s.addEventListener("change",update);return s
+});
+models.forEach((x,i)=>el("model").add(new Option(x,i)));
+el("model").onchange=update;
+function reset(){controls.forEach((s,i)=>s.selectedIndex=[4,1,1,1,0,0,1][i]);el("model").selectedIndex=2;update()}
+el("reset").onclick=reset;
+function update(){
+ let stride=1,idx=0;
+ controls.forEach(s=>{idx+=stride*s.selectedIndex;stride*=s.length});
+ const rows=models.map((_,i)=>data.models["M"+i][idx]),ref=rows[1][2],top=Math.max(...rows.map(r=>r[2]));
+ const active=el("model").selectedIndex;
+ el("results").innerHTML=rows.map(([f,s,p],i)=>'<tr class="'+(active===i?"active":"")+'"><td>'+models[i]+'<div class="track"><div style="width:'+100*p/top+'%"></div></div></td><td>'+(100*f).toFixed(2)+'</td><td>'+money(s)+'</td><td><b>'+money(p)+'</b></td><td>'+(i===1?"Base":ratio(p/ref-1))+'</td></tr>').join("");
+ const [f,s,p]=rows[active],gap=p-ref;
+ el("comparison").textContent=active===1?"M1 is the conventional comparison tariff.":models[active]+(Math.abs(gap)<.005?" matches M1 to the nearest cent.":" is "+money(Math.abs(gap))+(gap>0?" higher":" lower")+" than M1 for this profile.");
+ const parts=[["Expected capped loss",f*s],["Large-loss allowance",data.loading],["Annual risk cost",f*s+data.loading],["Fixed expense",terms.fixed],["Commission (10%)",p*terms.commission],["Variable expense (5%)",p*terms.variable],["Target profit (5%)",p*terms.margin],["Annual premium",p]];
+ el("breakdown").innerHTML=parts.map(([label,x],i)=>'<tr class="'+([2,7].includes(i)?"total":"")+'"><td>'+label+'</td><td>'+money(x)+'</td></tr>').join("");
+ el("method").textContent="Expected capped loss equal annual frequency × mean severity. The cap is "+money(data.cap)+" per claim. Add the fixed expense to annual risk cost and divide by 0.80. Components are rounded separately.";
+}
+reset()
+</script></body></html>
