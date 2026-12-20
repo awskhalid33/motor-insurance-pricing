@@ -55,6 +55,8 @@ jobs:
         run: |
           Rscript --vanilla supplement/test.R
           Rscript --vanilla supplement/severity/review.R test
+          Rscript --vanilla supplement/ranking/validation_ranking.R test
+          Rscript --vanilla supplement/ranking/check_tables.R
 
       - name: Install system libraries for the R packages
         run: |

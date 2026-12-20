@@ -138,3 +138,28 @@ $st
 <h3>Missing claim amounts</h3>
 <p>Among 23,851 training records with reported claims, 6,301 had no matching amount. Of these, 6,232 had identifiers up to 24,800. The missing proportion was 96.95% in that range and 0.40% above it. The boundary was chosen after inspecting the data. The pattern warrants a review of how the files were extracted and linked before extending the conclusions to excluded records.</p>
 <div class="source">Sources: supplement/severity/results/amounts.csv, groups.csv and bands.csv, and supplement/tables/missing.csv. These exploratory checks leave the original test results and decision unchanged.</div>
+@@Supplement C &nbsp; Validation risk ranking and segment experience
+<h2>Risk ranking and losses among younger drivers</h2>
+<p>M2 ranked risks most effectively on validation. Its highest-ranked 10% of exposure accounted for 48.8% of recorded losses, compared with 46.9% for M1. Setting the largest claim to zero left the order of the four Gini coefficients unchanged.</p>
+<div class="caption"><span>Table 9</span>Validation Gini and share of losses in the highest-ranked 10% of exposure</div>
+<div class="scroll"><table><thead><tr><th>Tariff</th><th>Gini</th><th>Gini excluding maximum</th><th>Loss share</th><th>Share excluding maximum</th></tr></thead><tbody>
+<tr><td>M0</td><td>0.3181</td><td>0.2177</td><td>37.2%</td><td>27.5%</td></tr>
+<tr><td>M1</td><td>0.4534</td><td>0.3765</td><td>46.9%</td><td>38.6%</td></tr>
+<tr><td>M2</td><td>0.4983</td><td>0.4229</td><td>48.8%</td><td>40.9%</td></tr>
+<tr><td>M3</td><td>0.4645</td><td>0.3863</td><td>48.2%</td><td>40.2%</td></tr>
+</tbody></table></div>
+<div class="source">Exposure is ordered by predicted annual risk cost within each tariff. Gini is unnormalised. Tied predictions share a common rank. The sensitivity holds predictions and exposure fixed.</div>
+<h3>Where the shortfall arose</h3>
+<p>Of 4,482 records for drivers under 25, 1,038 had a bonus-malus coefficient of 100. They accounted for 89.9% of losses among younger drivers and 83.8% of losses at coefficient 100. The two groups therefore share much of the same claims experience.</p>
+<div class="caption"><span>Table 10</span>M2 validation experience in mutually exclusive groups</div>
+<div class="scroll"><table><thead><tr><th>Group</th><th>Records</th><th>Claims</th><th>Losses (EUR)</th><th>Loss A/E</th><th>A/E excluding maximum</th></tr></thead><tbody>
+<tr><td>Under 25, BM 100</td><td>1,038</td><td>96</td><td>2,900,393</td><td>15.94</td><td>8.23</td></tr>
+<tr><td>Under 25, other BM</td><td>3,444</td><td>192</td><td>324,560</td><td>0.76</td><td>0.76</td></tr>
+<tr><td>25 or older, BM 100</td><td>1,897</td><td>101</td><td>558,671</td><td>2.43</td><td>2.43</td></tr>
+<tr><td>25 or older, other BM</td><td>93,923</td><td>3,491</td><td>6,675,132</td><td>0.84</td><td>0.84</td></tr>
+</tbody></table></div>
+<div class="source">BM denotes bonus-malus. The largest validation claim of EUR 1,403,057 falls in the first row. Only its amount changes in the final column. Counts remain fixed.</div>
+<p>In the first group M2 predicted 92 claims against 96 recorded. The difference in counts explains little of the loss shortfall. M2 estimated EUR 181,916 in losses against EUR 1.50 million recorded even after excluding the largest amount.</p>
+<p>M2 came closer to recorded losses than M1 in each younger-driver subgroup. M1 came closer overall because its larger overestimate outside BM 100 offset more of its shortfall within BM 100.</p>
+<p>For other drivers under 25, M2 overestimated losses. A single increase across that age band would worsen the discrepancy for those drivers. Review the individual large claims and seek experience from later periods before changing relative prices.</p>
+<div class="source">Sources: supplement/ranking/results/gini.csv and overlap.csv. These exploratory validation comparisons were made after the final evaluation. They leave the original decision unchanged.</div>
