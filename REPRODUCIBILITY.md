@@ -108,3 +108,16 @@ has not been established.
 
 The exercise does not establish the suitability
 of any tariff for commercial implementation.
+
+## 8. Supplementary checks after the final evaluation
+
+The original rebuild predates the supplementary analyses. Its 89-table comparison excludes the ten record and calibration tables and three severity tables. The separate checks below require the existing training and validation targets. Run them from the repository root.
+
+```sh
+Rscript --vanilla supplement/test.R
+Rscript supplement/build.R check
+Rscript --vanilla supplement/severity/review.R test
+Rscript supplement/severity/review.R check
+```
+
+The supplemental checks compare CSV contents byte for byte. The severity check verifies the presence of the figure. It does not compare PNG bytes. The published final evaluation is preserved.

@@ -6,11 +6,11 @@
 
 Would a more complex tariff improve estimates of claim costs enough to justify the changes in individual premiums?
 
-Gradient boosting reduced mean Tweedie deviance by **1.34%** against the conventional actuarial tariff on 100,287 independent test policies. At broadly the same total premium, **14.49% of policies** would have seen an increase or decrease of more than 25%.
+Gradient boosting reduced mean Tweedie deviance by **1.34%** against the conventional actuarial tariff on 100,287 held-out policy records. At broadly the same total premium, **14.49% of policies** would have seen an increase or decrease of more than 25%.
 
 **Recommendation.** Retain the reference tariff as a provisional benchmark. None of the four tariffs met the portfolio calibration requirement. All four underestimated total recorded losses on validation and overestimated them on the final test.
 
-## Independent test results
+## Results on held-out records
 
 The models were fitted on 468,308 policies and assessed on 100,302 validation policies. The [final test plan](FINAL_TEST_PLAN.md) and [model record](test_freeze.json) were committed before the reserved sample was scored. The test covered 53,124.54 policy-years, 3,925 claims and €8.20 million of recorded losses.
 
@@ -29,13 +29,23 @@ M3 retained M1 severity and added a driver age by bonus-malus interaction to fre
 
 [Evaluation protocol](EXPERIMENTAL_PROTOCOL.md) · [Model development](M2_DESIGN.md) · [Interaction specification](M3_SPECIFICATION.md) · [Test tables](outputs/tables/final_test/)
 
+## Supplementary checks
+
+The split separated policy identifiers. Several records may relate to the same underlying risk. Among 100,302 eligible validation records, 19,700 belonged to runs of adjacent records with identical rating characteristics that also contained an eligible training record. M2’s gain over M1 was 2.69% among the remaining records and 2.49% overall. The groups differ in risk mix.
+
+Seven exact amounts accounted for 43.34% of training claims. M1 uses a Gamma GLM to estimate mean capped severity. The continuous distribution does not reproduce these concentrations. The cause of the repeated amounts remains unknown.
+
+These checks followed the final evaluation. The original predictions, test results and decision criteria remain unchanged.
+
+[Record dependence and missing claims](supplement/README.md) · [Severity diagnostics](supplement/severity/README.md)
+
 ## Why calibration changed direction
 
 Recorded losses up to the training cap were approximately €6.80 million in each sample. Losses above the cap fell from €3.66 million on validation to approximately €1.40 million on test. The annual allowance of €42.09 per policy-year provided approximately €2.23 million in each sample.
 
 ![Capped losses, excess claims and the training allowance on validation and test](outputs/figures/pricing_review_losses.png)
 
-The test split between capped and excess amounts is reconstructed from rounded aggregates. The difference between samples gives little support for applying a uniform premium increase based on validation experience alone.
+All four tariffs underestimated capped costs in both samples. The test split between capped and excess amounts is reconstructed from rounded aggregates. The difference between samples gives little support for applying a uniform premium increase based on validation experience alone.
 
 [Validation findings](VALIDATION_FINDINGS.md) · [Large-claim sensitivities](VALIDATION_SENSITIVITY.md) · [Reconciliation sensitivities](VALIDATION_RECONCILIATION.md)
 

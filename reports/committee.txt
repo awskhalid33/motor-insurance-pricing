@@ -1,6 +1,6 @@
 @@French motor third-party liability
 <h1>Motor insurance<br>tariff review</h1>
-<div class="by">Paper for decision &nbsp; · &nbsp; 19 December 2026 &nbsp; · &nbsp; Aws Khalid</div>
+<div class="by">Paper for decision &nbsp; · &nbsp; 20 December 2026 &nbsp; · &nbsp; Aws Khalid</div>
 <p class="lead">I recommend that the committee defer a change of tariff. The boosted model improved the prediction of claim costs, but it understated losses for younger drivers in both evaluation samples.</p>
 <p>The comparison covers four illustrative tariffs. M0 is a simple benchmark based on driver age and vehicle power. M1 is a conventional actuarial model. M2 uses gradient boosting. M3 adds an interaction between driver age and bonus-malus to M1. No incumbent insurer prices were available.</p>
 <h3>Implications for policyholders</h3>
@@ -23,6 +23,6 @@ $perf_note
 <div class="caption"><span>Table 2</span>Recorded claims and provision for large losses</div>
 $loss
 $loss_note
-<p>Both samples contributed approximately 53,000 policy-years. The difference in recorded losses arose almost entirely above the EUR 32,054 cap per claim. </p>
+<p>Each sample covered about 53,000 policy-years. All four tariffs understated costs up to the EUR 32,054 cap in both samples. Losses above the cap explain the reversal in overall calibration.</p>
 <h3>Conditions for reconsideration</h3>
-<p>Before a further proposal, obtain a later period of claims experience, review the terms offered to younger drivers and estimate the cost of limiting large increases. Any proposal should demonstrate adequate calibration and a material improvement on fresh data.</p>
+<p>The split separated policy identifiers. Similar adjacent records may relate to the same risk. Before adoption, check performance on a later period with linked contracts kept together, review prices for younger drivers and quantify the cost of limiting increases.</p>
