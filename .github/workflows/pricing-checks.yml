@@ -1,0 +1,71 @@
+name: Pricing checks
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pricing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '2'
+      MAKEFLAGS: -j2
+    steps:
+      - name: Check out the reviewed revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Verify the 61 source files in the frozen test plan
+        shell: python
+        run: |
+          import hashlib
+          import json
+          from pathlib import Path
+
+          files = json.loads(Path("test_freeze.json").read_bytes())["file_sha256"]
+          if len(files) != 61:
+              raise SystemExit("Unexpected freeze scope. Review the test plan.")
+          for name, expected in files.items():
+              path = Path(name)
+              if not path.resolve().is_relative_to(Path.cwd()) or not path.is_file():
+                  raise SystemExit(f"Invalid or missing frozen file: {name}")
+              if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                  raise SystemExit(f"Changed frozen file: {name}")
+          print("61 file hashes verified. Local model identifiers are outside this check.")
+
+      - name: Set up the R version recorded in renv.lock
+        uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
+        with:
+          r-version: 'renv'
+          use-public-rspm: true
+
+      - name: Check README links and reproduce both HTML reports
+        run: bash scripts/check_clean_clone.sh reports
+
+      - name: Run synthetic supplementary tests
+        run: |
+          Rscript --vanilla supplement/test.R
+          Rscript --vanilla supplement/severity/review.R test
+
+      - name: Install system libraries for the R packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gfortran libglpk-dev libxml2-dev libblas-dev liblapack-dev libgmp-dev libcurl4-openssl-dev libssl-dev
+
+      - name: Restore the locked R packages
+        run: Rscript -e 'renv::restore(prompt = FALSE)'
+
+      - name: Run the project test suite and check the environment
+        run: |
+          Rscript scripts/run_tests.R
+          Rscript -e 'stopifnot(isTRUE(renv::status()$synchronized))'
+          git diff --exit-code HEAD --
