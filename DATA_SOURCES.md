@@ -1,188 +1,81 @@
-# Data Sources
+# Data sources and reconciliation
 
-## 1. Motor Insurance Frequency Data
+## French motor third-party liability
 
-The proposed frequency dataset is freMTPL2freq, available
-through OpenML. The dataset is intended to provide information
-on individual motor insurance policies, including policy
-exposure, claim counts and explanatory variables.
+The pricing review uses two French motor insurance files retrieved from
+OpenML on 15 December 2026. The frequency file contains one record per
+policy identifier. The severity file contains individual recorded claim
+amounts in euros. A policy identifier may occur more than once in that file.
 
-| Attribute | Details |
-|-----------|---------|
-| Dataset | freMTPL2freq |
-| Provider | OpenML |
-| Candidate dataset ID | 41214 |
-| Candidate URL | https://www.openml.org/d/41214 |
-| Country | France |
-| Version | Pending verification |
-| Retrieval date | Pending |
-| Number of observations | Pending |
-| SHA-256 checksum | Pending |
-| Licence | Pending verification |
+| Source | OpenML ID | Version | File ID | Rows | Columns | Bytes |
+|:---|---:|---:|---:|---:|---:|---:|
+| [freMTPL2freq](https://www.openml.org/d/41214) | 41214 | 1 | 20649148 | 678,013 | 12 | 36,288,567 |
+| [freMTPL2sev](https://www.openml.org/d/41215) | 41215 | 1 | 20649149 | 26,639 | 2 | 376,555 |
 
-## 2. Motor Insurance Severity Data
+The [data manifest](data_manifest.yml) records the ARFF download links,
+field names, metadata locations and checksums. It lists CC0 for both
+datasets and cites Dutang, C. and Charpentier, A. (2018), *CASdatasets:
+Insurance datasets*. The repository's MIT licence applies to the project code.
 
-The proposed severity dataset is freMTPL2sev, also available
-through OpenML. This dataset is intended to provide information
-on the amounts associated with recorded claims.
+| File | SHA-256 recorded at acquisition |
+|:---|:---|
+| freMTPL2freq.arff | `a45363e056e2ea56408b38eeb9d4d04d7f6c6982eb7a14ed5e807c7c71807cdd` |
+| freMTPL2sev.arff | `047632016b87e132247124f449a95d6d0e9f8ba05f2fe0947ef76ab8aaa10e0a` |
 
-Claim amounts and counts will be aggregated by policy
-identifier before the frequency and severity datasets are
-joined. This is necessary to avoid counting the exposure
-of policies with multiple claims more than once.
+Run `Rscript scripts/download_data.R` from the project root after
+restoring the R environment. The [acquisition code](R/data_acquisition.R)
+checks local files against the manifest. Both original files were also
+recovered from a separate archive during a simulated loss of internet
+access. Their checksums matched the manifest. The archive, raw files
+and processed policy records are excluded from Git. The manifest lists
+no alternative public mirrors.
 
-| Attribute | Details |
-|-----------|---------|
-| Dataset | freMTPL2sev |
-| Provider | OpenML |
-| Candidate dataset ID | 41215 |
-| Candidate URL | https://www.openml.org/d/41215 |
-| Country | France |
-| Version | Pending verification |
-| Retrieval date | Pending |
-| Number of observations | Pending |
-| SHA-256 checksum | Pending |
-| Licence | Pending verification |
+## From reported claims to recorded losses
 
-## 3. Claims Reserving Data
+The initial audit found unique frequency identifiers and no missing field
+values in either source. Matching across files revealed a separate problem.
+For 9,116 policy identifiers with 9,657 reported claims, the severity file
+contained no corresponding amount. Their claim costs remain unknown.
 
-The proposed source for the reserving analysis is the
-Casualty Actuarial Society Schedule P dataset.
+We aggregated severity records by identifier before joining to the frequency
+file so that multiple claims did not duplicate exposure. We retained the
+individual amounts for severity modelling and applied the cap per claim.
 
-The analysis will focus on private passenger auto liability
-insurance in the United States. Historical development data
-will be used to compare estimated and subsequently observed
-claim payments.
+| Frequency records | Records | Policy-years | Reported claims | Matched claims |
+|:---|---:|---:|---:|---:|
+| Original | 678,013 | 358,499.45 | 36,102 | 26,444 |
+| Set aside for missing amounts | 9,116 | 4,605.46 | 9,657 | 0 |
+| Eligible | 668,897 | 353,893.99 | 26,445 | 26,444 |
 
-The insurer selection, available development periods, units
-and conditions of use will be established before the
-reserving analysis begins.
+Of the eligible records, 643,953 had zero claims and 24,943 had equal
+positive reported and recorded counts. One further record reported two
+claims and had one recorded amount of EUR 543.33. The primary comparison
+retained that amount and counted one recorded claim.
 
-## 4. UK Regulatory Information
+The severity file contained EUR 60,697,930.68 in total. Six identifiers
+with 195 amounts totalling EUR 788,714.18 had no matching frequency
+record. Excluding these amounts left EUR 59,909,216.50 across 26,444
+claims. The estimates concern recorded losses in the eligible population.
 
-The Financial Conduct Authority's ICOBS 6B rules will be
-considered when constructing synthetic examples of motor
-insurance renewal pricing.
+[Portfolio totals](outputs/tables/reconciliation_portfolio.csv) · [Count reconciliation](outputs/tables/reconciliation_groups.csv) · [Alternative assumptions](VALIDATION_RECONCILIATION.md)
 
-The scope of the applicable rules and any relevant
-exceptions will be verified before the examples are
-constructed.
+## Interpretation
 
-## 5. Data Preparation and Limitations
+Capping exposure at one year in the initial audit reduced total exposure
+by 139.34 policy-years. Limiting reported counts to four reduced the
+reported total by 46 claims. The audit preserved the source values.
 
-The original data files will remain unchanged. All data
-preparation will be conducted using R scripts so that the
-process can be reproduced.
+The split assigned different policy identifiers to training, validation
+and test. Related risks may appear under different identifiers. The
+[record review](supplement/README.md) examines matching profiles and
+the concentration of missing amounts in the lower identifier range.
+The [severity review](supplement/severity/README.md) examines recurring
+claim amounts. The files do not establish common ownership or explain
+the settlement process behind those amounts.
 
-The number of observations, total exposure, number of claims
-and total claim amounts will be recorded before and after
-the main stages of data preparation.
+## Other studies
 
-Any excluded observations will be documented, together with
-the reasons for their exclusion and the potential effect on
-the analysis.
-
-Raw and processed data will not be committed to the Git
-repository.
-
-At the current stage, the proposed datasets have not been
-downloaded and their versions, contents and conditions of
-use remain to be verified.
-
-## Initial Data Quality Investigation
-
-Both datasets were successfully imported into R, with
-678,013 observations in the frequency dataset and 26,639
-observations in the severity dataset.
-
-All policy identifiers in the frequency dataset were found
-to be unique. Furthermore, no missing observations were
-identified in either dataset.
-
-A comparison between the datasets identified 9,116 policies
-with positive reported claim counts but no corresponding
-severity records. These policies accounted for 9,657
-reported claims.
-
-Among the policies with corresponding severity records,
-24,943 had equal reported and recorded claim counts,
-whereas one policy had two reported claims and only one
-recorded severity observation.
-
-In addition, 195 severity records associated with six
-policy identifiers could not be matched to the frequency
-dataset. The total recorded amount associated with these
-observations was EUR 788,714.18.
-
-The original frequency dataset contained a total exposure
-of 358,499.445463 policy-years and 36,102 reported claims.
-The total recorded claim amount across the original
-severity dataset was EUR 60,697,930.68.
-
-Capping exposures at one year reduced the total exposure
-by 139.34 policy-years (approximately 0.039%), whilst
-capping reported claim counts at four reduced the total
-reported claim count by 46 (approximately 0.127%).
-
-Although the aggregate effect of these adjustments was
-relatively small, their effect on individual observations
-and subsequent model estimates requires further
-investigation.
-
-No observations were removed or adjusted during the
-initial data quality investigation.
-
-The results of this investigation will be used to establish
-a consistent policy-level dataset before the statistical
-models are fitted.
-
-## Data Availability and Preservation
-
-The original datasets are retained without modification.
-The corresponding versions, file sizes, record counts
-and checksums are recorded in data_manifest.yml.
-
-A separate compressed archive containing both original
-datasets and their source metadata was created and
-verified.
-
-Both datasets were subsequently recovered from the
-archive under simulated loss of internet access. The
-checksums of the recovered files were found to match
-those recorded in the data manifest.
-
-Public archival copies have not yet been established.
-
-## Reconciled Modelling Population
-
-The frequency and severity datasets were reconciled by
-aggregating the severity observations by policy
-identifier before joining the datasets.
-
-The primary modelling population consists of 668,897
-policies, with 9,116 unresolved policies retained
-separately.
-
-The original reported claim counts, recorded claim
-counts and recorded claim amounts have been preserved
-as separate variables.
-
-The primary modelling population contains 26,444
-recorded severity observations and a total recorded
-claim amount of EUR 59,909,216.50.
-
-The 195 severity observations without corresponding
-policy identifiers were retained separately and were
-not included in the primary modelling population.
-
-Checks were implemented to verify the conservation of
-policy identifiers, exposures, claim counts and
-recorded claim amounts.
-
-The results of the reconciliation and the alternative
-assumptions are available in outputs/tables/.
-
-The primary modelling target represents recorded
-positive claim costs within the eligible population.
-It does not necessarily represent the total cost of
-all reported insurance incidents.
+The [UK renewal exercise](UK_RENEWAL_CONTROL.md) uses ten synthetic
+examples in sterling. They contribute no observations to the French
+pricing analysis. A separate US private passenger auto reserving study
+using Schedule P data is planned. No reserving results enter this review.

@@ -72,6 +72,22 @@ The pricing review is complete. A separate US motor claims reserving study is pl
 
 [Data sources](DATA_SOURCES.md) · [Data manifest](data_manifest.yml) · [Methodological decisions](DECISIONS.md)
 
+## Guide to the analysis
+
+The [pipeline](_targets.R) covers preparation, training and validation.
+The final evaluation and supplementary checks run separately.
+
+| Question | Implementation | Evidence |
+|:---|:---|:---|
+| Which records qualify? | [Reconciliation](R/data_reconciliation.R) and [partitioning](R/data_partition.R) | [Data sources](DATA_SOURCES.md) |
+| How are large claims treated? | [Cap and allowance](R/large_losses.R) | [Sensitivity analysis](VALIDATION_SENSITIVITY.md) |
+| How do the GLMs differ? | [M0](R/reference_tariff.R) and [M1](R/actuarial_tariff.R) | [Training review](reports/m1_training_review.md) |
+| How was boosting assessed? | [M2 fitting](R/m2_final.R) and [Tree SHAP](R/m2_shap.R) | [Model design](M2_DESIGN.md) |
+| Which interaction was retained? | [M3 screening](R/m3_screen.R) and [fitting](R/m3_final.R) | [Specification](M3_SPECIFICATION.md) |
+| How were the tariffs compared? | [Calibration](R/model_calibration.R) and [uncertainty](R/model_uncertainty.R) | [Validation](VALIDATION_FINDINGS.md) and [held-out results](FINAL_TEST_FINDINGS.md) |
+| How would premiums change? | [Commercial comparison](R/commercial_validation.R) and [impact](R/commercial_impact.R) | [Commercial findings](COMMERCIAL_FINDINGS.md) |
+| How sensitive are the conclusions to the data? | [Record analysis](supplement/analysis.R) and [severity diagnostics](supplement/severity/review.R) | [Supplement](supplement/README.md) |
+
 ## Reproduction
 
 An independent rebuild completed all 155 pipeline targets and reproduced all 89 top-level analytical CSV tables at byte level. The [reproducibility record](REPRODUCIBILITY.md) describes the verification procedure and its limitations.
