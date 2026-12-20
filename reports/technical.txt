@@ -1,0 +1,103 @@
+@@French motor third-party liability
+<h1>Motor insurance pricing<br>and rate review</h1>
+<div class="by">Technical report &nbsp; · &nbsp; 19 December 2026 &nbsp; · &nbsp; Aws Khalid</div>
+<p class="lead">The strongest evidence for gradient boosting concerned the relative cost of different risks. The evidence for changing the overall level of premiums was considerably weaker.</p>
+<p>This study compares four illustrative tariffs using French third-party motor liability experience. It considers whether a gain in predictive accuracy justifies the changes in premium that individual policyholders would face. A second question is whether a conventional tariff can capture much of that gain through a single interaction.</p>
+<div class="caption"><span>Table 1</span>Portfolio calibration and relative improvement on the independent test</div>
+$perf
+$perf_note
+<h3>Principal findings</h3>
+<p>The conventional model (M1) reduced test deviance by 3.98% against the simple reference tariff (M0). Gradient boosting (M2) produced a further reduction of 1.34%. Adding an interaction between driver age and bonus-malus to the conventional model (M3) reduced deviance by only 0.17%. The interval for this last comparison includes zero.</p>
+<p>Across 100,287 test policies, M2 would have changed 14.49% of premiums by more than a quarter relative to M1. The equivalent proportion for M3 was 2.69%. Both comparisons allow for the same total premium on the validation book.</p>
+<p>No tariff met the portfolio calibration requirement. I recommend retaining M0 as a comparator and deferring implementation. Further work on M2 should address the treatment of large claims and the recurring underestimate for younger drivers.</p>
+<nav class="nav"><a href="#p2">2 &nbsp; Data</a><a href="#p3">3 &nbsp; Models</a><a href="#p4">4 &nbsp; Evaluation</a><a href="#p5">5 &nbsp; Calibration</a><a href="#p6">6 &nbsp; Premiums</a><a href="#p7">7 &nbsp; Limitations</a></nav>
+@@1 &nbsp; Data and scope
+<h2>Definition of the insured population</h2>
+<p class="lead">The frequency and severity files do not describe exactly the same claims. The choice of which records to retain determines what the tariff estimates.</p>
+<p>The source files contain 678,013 policies and 26,639 individual claim amounts. The policy identifier links each amount to its reported claim count. For 9,116 policies, the frequency file records at least one claim but no matching amount appears in the severity file. Treating those policies as claim-free would assign a zero cost to an unknown outcome.</p>
+<div class="caption"><span>Table 2</span>Reconciliation of policy records and matched claim amounts</div>
+<table><thead><tr><th>Policy records</th><th>Policies</th><th>Reported claims</th><th>Matched amounts</th></tr></thead><tbody>
+<tr><td>No reported claims</td><td>643,953</td><td>0</td><td>0</td></tr>
+<tr><td>Positive counts in agreement</td><td>24,943</td><td>26,443</td><td>26,443</td></tr>
+<tr><td>Partial match</td><td>1</td><td>2</td><td>1</td></tr>
+<tr><td>Positive count without a match</td><td>9,116</td><td>9,657</td><td>0</td></tr>
+<tr><td><b>Total</b></td><td>678,013</td><td>36,102</td><td>26,444</td></tr></tbody></table>
+<div class="source">Source: OpenML, freMTPL2freq (41214) and freMTPL2sev (41215). A further 195 claim amounts had no corresponding policy and are excluded from the table.</div>
+<p>The analysis retains the partially matched policy with one recorded claim and excludes the 9,116 policies with no matched amount despite a positive count. The resulting estimates apply to recorded costs among eligible policies. The costs of unmatched incidents remain unknown.</p>
+<div class="caption"><span>Table 3</span>Eligible observations by purpose</div>
+<table><thead><tr><th>Sample</th><th>Policies</th><th>Policy-years</th><th>Recorded claims</th></tr></thead><tbody>
+<tr><td>Training</td><td>468,308</td><td>247,727.01</td><td>18,639</td></tr>
+<tr><td>Validation</td><td>100,302</td><td>53,042.43</td><td>3,880</td></tr>
+<tr><td>Final test</td><td>100,287</td><td>53,124.54</td><td>3,925</td></tr></tbody></table>
+<div class="source">Source: training summaries and validation and test population tables. Each policy and its claims share a single random assignment.</div>
+<h3>Sensitivity to the reconciliation rule</h3>
+<p>Strict count agreement, limiting exposure to one year and retaining all policies on a recorded-claims basis produced the same ordering of models in validation. These checks cannot rule out selection bias. The separate reported-count analysis assessed frequency alone because the missing amounts preclude a like-for-like cost comparison.</p>
+@@2 &nbsp; Model specification
+<h2>Estimation of annual claim costs</h2>
+<p>Let <i>e</i> denote exposure in policy-years, <i>f</i> the predicted annual claim frequency and <i>s</i> the predicted mean cost of a claim after capping. The tariff applies an annual allowance <i>L</i> for the portion above the cap. The expected cost for the period is</p>
+<p class="eq">Expected loss = e × ( f × s + L ).</p>
+<p>The training 99.5th percentile was EUR 32,053.61 per claim. Amounts above this point totalled EUR 10.43 million. Dividing by training exposure gave an allowance of EUR 42.09 per policy-year. Each cross-validation fit estimated its own cap and allowance. Evaluation used original recorded losses.</p>
+<h3>Reference and conventional tariffs</h3>
+<p>M0 estimates claim counts by Poisson regression using grouped driver age and vehicle power. It applies a common capped severity. M1 adds vehicle age, bonus-malus, area, vehicle brand, fuel and region, and fits a Gamma regression to individual capped claims. The frequency model uses log exposure as an offset, so expected counts are proportional to the period insured for a given risk.</p>
+<p>Four M1 specifications compared grouped and spline terms with either area or density. Grouped area achieved a pooled five-fold deviance of 81.796 against 81.859 for grouped density. The small difference offers limited evidence for preferring one geographic measure.</p>
+<h3>Boosted frequency and severity models</h3>
+<p>M2 uses numerical age, power, bonus-malus and density values, with indicator variables for the remaining characteristics. The Poisson component uses log exposure as a base margin when fitting and predicting. Each positive claim provides one Gamma severity observation.</p>
+<p>Each component had six candidate specifications. In each rotation three folds supported initial fitting, a fourth determined the number of rounds and the fifth assessed a fresh fit on the other four. Selection minimised pooled component deviance. The final frequency and severity fits used the median selected round counts, 588 and 25, with maximum depths of four and three respectively.</p>
+<h3>Transferring an interaction to the conventional tariff</h3>
+<p>Tree SHAP ranked driver age with bonus-malus first among frequency interactions on 5,000 training policies. M3 retained M1 severity and added 16 frequency parameters. In the cell for drivers aged 65 and above with bonus-malus 100, the expected count fell by 38.8% against M1. Only 12 claims supported this comparison. A large fitted change in this cell warrants caution.</p>
+@@3 &nbsp; Predictive performance
+<h2>Independent comparison of the tariffs</h2>
+<p>Performance was measured by exposure-weighted mean Tweedie deviance at power 1.5. For each policy, <i>y</i> is the recorded cost per policy-year and <i>μ</i> is the predicted annual cost. The contribution per unit of exposure is</p>
+<p class="eq">d(y, μ) = 4 (√y − √μ)² / √μ.</p>
+<p>The portfolio score is the sum of these contributions weighted by exposure, divided by total exposure. Gain is the percentage reduction in score relative to the specified reference. A positive gain favours the challenger.</p>
+<div class="caption"><span>Figure 1</span>Reduction in deviance relative to the reference tariff</div>
+$forest
+<div class="source">Source: validation_comparisons.csv and final_test/comparisons.csv. Upper lines show validation and lower lines show testing. Points are estimates and lines show 95% percentile intervals from 2,000 paired policy draws. Models were held fixed, so the intervals omit fitting and selection uncertainty.</div>
+<h3>Interpretation of the test results</h3>
+<p>The preselected criteria required a gain of at least 1%, a lower interval bound above zero and portfolio A/E between 0.95 and 1.05. Material deterioration in supported groups required investigation. M1 failed the calibration condition against M0. The comparisons against M1 therefore inform further research without authorising a change.</p>
+<p>M2’s test interval extends below 1% but excludes zero. Setting the largest test claim of EUR 211,204 to zero with predictions fixed left a gain of 1.39%. The primary calculation retains that claim.</p>
+<p>M3 performed well where its predictions most exceeded those of M1. In the highest tenth of exposure ranked by the M3 to M1 cost ratio, the recorded annual cost was EUR 261.57. M3 predicted EUR 263.72 and M1 predicted EUR 220.39. The portfolio gain nevertheless fell to 0.17%. Neither alternative threshold of 0.5% or 2% changed the recommendation.</p>
+@@4 &nbsp; Calibration
+<h2>Effect of large claims on calibration</h2>
+<p class="lead">The two samples each contributed about 53,000 policy-years. Recorded losses differed by EUR 2.25 million, almost entirely in the amounts above the cap.</p>
+<div class="caption"><span>Table 4</span>Claim costs by layer and allowance for excess losses</div>
+$loss
+$loss_note
+<p>For M0, deducting the allowance from total expected loss and dividing by expected claims gives the common capped severity. Multiplying this mean by the recorded count and capped severity A/E recovers the observed capped loss. The validation calculation agrees with the individual claim analysis.</p>
+<p>The excess allowance fell short by EUR 1.43 million in validation and exceeded the corresponding test amount by EUR 0.84 million. Increasing every premium to cover the validation shortfall would have worsened the test overestimate. A random split gives no basis for interpreting the difference as a change over time.</p>
+<div class="caption"><span>Table 5</span>Test segments requiring review under the original criteria</div>
+$g
+<div class="source">Source: final_test/calibration.csv. Groups require at least 1,000 policy-years and 100 expected reference claims. Review applies when the challenger A/E falls outside 0.90 to 1.10 and its absolute distance from one increases by more than 0.05. Groups overlap.</div>
+<p>For drivers under 25, recorded losses exceeded M2 predictions by 60%, against 49% for M1. The younger driver group and the highest M1 risk band also triggered review in validation. These outcomes deserve separate examination before a portfolio-wide rate adjustment.</p>
+<h3>Other treatments of large claims</h3>
+<p>M2 led on validation deviance under both caps (99% and 99.5%) with flat and frequency-linked allowances. Uncapped fitting placed M3 first, with an A/E of 1.223. None of the 20 model and treatment combinations met the calibration criterion.</p>
+@@5 &nbsp; Commercial assessment
+<h2>Distribution of premium changes</h2>
+<p>The illustrative annual premium before tax equals the annual risk cost plus EUR 30 in fixed expenses, divided by 0.80. The calculation allows for commission of 10%, variable expenses of 5% and a target margin of 5% of premium. No reinsurance premium is included.</p>
+<p>For each comparison, the validation multiplier was the reference earned premium divided by the challenger earned premium. Applying these fixed multipliers on test increased total premium relative to M1 by 0.081% for M2 and 0.084% for M3.</p>
+<div class="caption"><span>Figure 2</span>Policies with a premium change exceeding 25% against M1</div>
+$changes
+$move_note
+<p>M2 produced 8,100 more increases above 25% than M3. The data do not establish how customers would respond. The size of the movement is relevant to a transition plan even where total earned premium changes very little.</p>
+<div class="caption"><span>Table 6</span>Illustrative margin at fixed unscaled test premiums</div>
+$st
+<div class="source">Source: final_test/stress.csv. The stress increases recorded claim amounts uniformly. Margin is premium less claims, commission and expenses, divided by premium.</div>
+<p>At 10% higher claims, each margin falls below the 5% target. A 20% increase produces a loss under every tariff. In validation, the original unscaled margins ranged from −7.90% to −7.39%. The change in sign between samples illustrates the uncertainty in judging rate adequacy from either sample alone.</p>
+@@6 &nbsp; Conclusions and supporting material
+<h2>Implications for a rate decision</h2>
+<p class="lead">The case for further work on M2 rests on the repeated reduction in deviance. Its use in pricing would also require a defensible level of premium and evidence on the risks receiving the largest changes.</p>
+<h3>Evidence required before adoption</h3>
+<p>A later period of claims experience would allow separate assessment of capped losses and the excess allowance. The same experience should be used to examine the recurring underestimate for younger drivers, including the overlap with high predicted risks. A transition analysis should quantify the premium shortfall created by limiting increases and identify where any offsetting changes would fall.</p>
+<p>Exposure also merits investigation. For periods of up to one month, the training cross-validation claim count ratios were 1.90 for M1 and 1.91 for M2. For six to twelve months they were 0.90 and 0.91. The direction persisted across all five folds. The records cannot distinguish early cancellation, claim-related termination and other explanations. Eventual duration would be unavailable at quotation.</p>
+<h3>Separate illustration of UK renewal controls</h3>
+<p>A synthetic exercise compared ten proposed GBP renewal premiums with equivalent new business prices. Eight cases had usable comparators. Four required reductions totalling GBP 65.01. A channel mismatch and a missing comparison led to two referrals. These examples are separate from the French claims data and cannot establish regulatory compliance.</p>
+<h3>Scope and reproducibility</h3>
+<p>The study concerns recorded costs in an eligible historical population. Unmatched claims, the absence of an observed incumbent tariff and the random allocation of policies limit the conclusions. Neither prospective profitability nor the effect of a change on retention can be established. Future model development requires independent evidence.</p>
+<div class="caption"><span>Sources</span>Supporting records in the project repository</div>
+<table><tbody>
+<tr><td>Data and protocol</td><td>data_manifest.yml, EXPERIMENTAL_PROTOCOL.md</td></tr>
+<tr><td>Model specifications</td><td>M2_DESIGN.md, M3_SPECIFICATION.md</td></tr>
+<tr><td>Assumption checks</td><td>VALIDATION_SENSITIVITY.md, VALIDATION_RECONCILIATION.md</td></tr>
+<tr><td>Commercial basis</td><td>COMMERCIAL_METHOD.md, UK_RENEWAL_CONTROL.md</td></tr>
+<tr><td>Final assessment</td><td>FINAL_TEST_PLAN.md, FINAL_TEST_FINDINGS.md</td></tr></tbody></table>
+<div class="source">Git records: decision freeze 5026f15, evaluation code 8fbd0b2 and test results 44c0542. Table references are relative to outputs/tables. Reports use aggregate results only.</div>

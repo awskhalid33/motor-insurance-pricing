@@ -1,0 +1,20 @@
+---
+title: "Motor insurance pricing and rate review"
+lang: en-GB
+engine: knitr
+format:
+  html:
+    theme: none
+    toc: false
+    title-block-style: none
+    embed-resources: true
+execute:
+  echo: false
+  error: false
+---
+
+```{r}
+#| output: asis
+source(if (file.exists("scripts/publication.R")) "scripts/publication.R" else "../scripts/publication.R", encoding="UTF-8")
+cat("\n```{=html}\n", publication("technical"), "\n```\n",sep="")
+```
