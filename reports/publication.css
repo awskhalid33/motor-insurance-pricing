@@ -39,3 +39,4 @@ svg{width:100%;display:block;font:13px Arial,sans-serif;fill:#24323b}
 .paper:has(.scroll table) .caption{margin-top:15px}
 .paper:has(.scroll table) .source{margin-bottom:12px}
 .paper:has(.scroll table) h3{margin-top:16px}
+@media print{.paper{height:297mm}.folio{bottom:11mm}}

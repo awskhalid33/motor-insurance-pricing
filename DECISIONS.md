@@ -172,7 +172,7 @@ be considered through sensitivity analysis.
 
 Status: Implemented. The training selection bias
 investigation is recorded in D013.
-Fitted-model sensitivity remains outstanding.
+See D027 for the subsequent fitted-model sensitivity analysis.
 ## D011. Reconciliation Sensitivity Analysis
 
 Following the reconciliation of the frequency and
@@ -306,7 +306,7 @@ The diagnostic results do not provide sufficient evidence
 to justify the imputation of unobserved claim amounts.
 
 Status: Training investigation implemented.
-Fitted-model sensitivity remains outstanding.
+See D027 for the subsequent fitted-model sensitivity analysis.
 
 ## D014. Treatment of Large Claim Amounts
 
@@ -440,8 +440,8 @@ of large claim amounts will be investigated further
 when comparing the principal pricing models.
 
 Status: Implemented and verified through training
-cross-validation. Independent validation remains
-outstanding.
+cross-validation. See D025 for the subsequent
+validation results.
 
 ## D017. Candidate Specifications for the Actuarial Tariff
 
@@ -536,3 +536,156 @@ the subsequent pricing models.
 Further results are given in [the M1 training review](reports/m1_training_review.md).
 
 Status: Limitation recorded before fitting M2.
+
+## Subsequent decisions and review findings
+
+Entries D021 to D035 were compiled retrospectively on 20 December 2026.
+The original [test plan](FINAL_TEST_PLAN.md) and [frozen record](test_freeze.json)
+document the criteria in force before scoring. The supplementary checks
+were conducted after the test and did not change those criteria.
+
+## D021. Boosted frequency model
+
+We compared six specifications using pooled out-of-fold deviance.
+The selected model used trees of depth four and 588 rounds, the median
+selected across folds. We supplied log exposure as the base margin
+during fitting and prediction so that the fitted count reflects time at risk.
+
+[Model design](M2_DESIGN.md) · [Frequency selection](outputs/tables/m2_frequency_selected.csv)
+
+## D022. Boosted severity model
+
+We used a Gamma objective for positive claim amounts capped on the
+training data. Selecting severity separately allowed the model to use
+shallower trees and fewer rounds than frequency. The selected model
+used depth three and 25 rounds.
+
+[Severity selection](outputs/tables/m2_severity_selected.csv)
+
+## D023. Screening interactions
+
+We used Tree SHAP on training data to identify interactions worth
+examining in a GLM. Driver age and bonus-malus ranked first in the
+frequency interaction analysis of 5,000 records. The ranking describes
+the fitted model and does not establish a causal relationship.
+
+[Interaction rankings](outputs/tables/m2_shap_pairs.csv)
+
+## D024. Scope of the interaction tariff
+
+M3 retained M1 severity and added the driver age by bonus-malus
+interaction to frequency. This isolated the effect of changing frequency.
+The training gain in out-of-fold Tweedie deviance fell from 0.605% to
+0.148% when the largest claim amount was set to zero for scoring.
+The sensitivity interval included zero. We retained the claim in the
+primary assessment.
+
+[Interaction specification](M3_SPECIFICATION.md) · [Cell contributions](outputs/tables/m3_f_cells.csv)
+
+## D025. Validation decision
+
+M1 reduced deviance by 5.41% against M0. M2 and M3 improved on M1 by
+2.49% and 1.45% respectively. All four loss ratios of actual to expected
+amounts exceeded 1.05. We retained M0 as the provisional benchmark and
+withheld approval for implementation.
+
+[Validation findings](VALIDATION_FINDINGS.md)
+
+## D026. Treatment of large claims
+
+We retained the training 99.5th percentile cap and the flat excess
+allowance of EUR 42.09 per policy-year. Linking the allowance to fitted
+frequency reduced M2 validation deviance by 1.60% at the same cap.
+Portfolio calibration still failed. The alternative remained a sensitivity.
+
+[Cap and allowance comparisons](VALIDATION_SENSITIVITY.md)
+
+## D027. Missing claim amounts
+
+The order of the four tariffs by validation deviance was unchanged across
+the recorded-loss scenarios. We used reported claim counts for frequency
+only because the unmatched amounts remain unknown.
+
+A later exploratory split at identifier 24,800 placed 6,232 of the 6,301
+training claimants with missing amounts in the lower group. Above the split,
+Brier skill fell from 19.36% for the full training claimant sample to 0.58%,
+although AUC remained 0.730. The identifier pattern limits what we can
+infer about missing amounts from rating factors alone.
+
+[Reconciliation sensitivity](VALIDATION_RECONCILIATION.md) · [Selection diagnostic](supplement/tables/selection.csv)
+
+## D028. Illustrative annual premiums
+
+We added EUR 30 of fixed expenses to annual risk cost and divided the
+sum by 0.80. Commission, variable expenses and target profit account
+for 10%, 5% and 5% of premium respectively. These assumptions allow a
+consistent comparison in the absence of an insurer's expense data.
+
+[Commercial method](COMMERCIAL_METHOD.md)
+
+## D029. Comparing premium movements
+
+We equalised total earned premiums on validation to isolate redistribution.
+We carried the five multipliers unchanged to the test sample and reported
+the remaining difference in total premium. The data provide no basis for
+estimating renewal responses.
+
+[Commercial findings](COMMERCIAL_FINDINGS.md) · [Multipliers](outputs/tables/commercial_validation_factors.csv)
+
+## D030. UK renewal illustration
+
+We kept the ten synthetic sterling examples separate from the French
+portfolio. Eight matched cases produced a total reduction of GBP 65.01.
+Two cases required review and received no automatic price.
+
+[Renewal control](UK_RENEWAL_CONTROL.md)
+
+## D031. Final evaluation procedure
+
+The plan and assumptions were frozen at `6786b38`. The evaluation script
+followed at `d3b375a`, before results were recorded at `a29ac23`.
+The primary rule required a point improvement of at least 1%, a positive
+lower bound on the paired 95% interval, portfolio loss A/E between 0.95
+and 1.05 and review of material segment concerns. The 2,000 paired
+bootstrap draws held the fitted models fixed.
+
+[Final test plan](FINAL_TEST_PLAN.md)
+
+## D032. Decision after the held-out evaluation
+
+M1 reduced test deviance by 3.98% against M0. Against M1 the reductions
+were 1.34% for M2 and 0.17% for M3. All four loss A/E ratios fell below
+0.95. M0 remains the benchmark only. M1 merits further investigation of
+relative prices. No tariff was approved.
+
+[Final findings](FINAL_TEST_FINDINGS.md)
+
+## D033. Possible dependence between records
+
+Of 100,302 eligible validation records, 19,700 belonged to consecutive
+runs of matching profiles that also included eligible training records.
+Excluding those runs increased M2's gain against M1 from 2.49% to 2.69%.
+The remaining sample has a different risk mix. Matching profiles cannot
+establish common ownership. Resampling runs addresses grouping within
+validation only.
+
+[Record review](supplement/README.md) · [Paired intervals](supplement/tables/intervals.csv)
+
+## D034. Concentrations in claim amounts
+
+Seven exact amounts accounted for 8,078 of 18,639 training claims.
+The two highlighted values accounted for 29.63% of claims and 2.92%
+of capped Gamma deviance. We interpret the Gamma model as an estimate
+of conditional mean severity. A continuous density cannot reproduce
+these discrete concentrations.
+
+[Severity review](supplement/severity/README.md)
+
+## D035. Scope of reproduction
+
+The separate rebuild completed 155 targets and reproduced 89 top-level
+analytical CSV files byte for byte on the recorded platform. The ten
+final test tables were excluded. The supplementary checks were performed
+separately. Publication revisions retain the original evaluation.
+
+[Reproducibility record](REPRODUCIBILITY.md)

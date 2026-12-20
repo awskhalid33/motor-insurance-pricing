@@ -15,3 +15,13 @@ Edit reports/committee.txt and reports/technical.txt. Each @@ line starts a new 
 The recommendation and interpretation are authored for commit a29ac23. They require editorial review if the evidence changes. Tables 2 and 3 of the technical report use the recorded portfolio audit and partition totals. The comparison chart, segment flags, stress results, excess loss reconstruction and movement chart use the exported CSVs. No training, model fitting or final test scoring takes place.
 
 Tables 7 and 8 are editorial summaries of the supplementary CSVs. The HTML renderer does not regenerate the supplementary analysis. Check the source tables separately using the commands in [the reproducibility record](../REPRODUCIBILITY.md). The revised PDFs were printed from the HTML using WeasyPrint at A4 size. PDF appearance can vary with the print engine.
+
+## Sources for the interpretation
+
+The dispersion example uses the [M1 coefficients](../outputs/tables/actuarial_coefficients.csv).
+The interaction discussion uses the [training screen](../outputs/tables/m3_screen_overall.csv),
+[cell contributions](../outputs/tables/m3_f_cells.csv) and [M3 specification](../M3_SPECIFICATION.md).
+The cell contribution includes all 442 claims in that group. The largest-claim
+sensitivity changes one amount across the full training sample with predictions fixed.
+The [validation margin comparison](../outputs/tables/commercial_validation_margin_influence.csv)
+holds premiums and expenses fixed. These passages are editorial summaries.

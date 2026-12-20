@@ -1,28 +1,28 @@
 @@French motor third-party liability
 <h1>Motor insurance<br>tariff review</h1>
 <div class="by">Paper for decision &nbsp; · &nbsp; 20 December 2026 &nbsp; · &nbsp; Aws Khalid</div>
-<p class="lead">I recommend that the committee defer a change of tariff. The boosted model improved the prediction of claim costs, but it understated losses for younger drivers in both evaluation samples.</p>
-<p>The comparison covers four illustrative tariffs. M0 is a simple benchmark based on driver age and vehicle power. M1 is a conventional actuarial model. M2 uses gradient boosting. M3 adds an interaction between driver age and bonus-malus to M1. No incumbent insurer prices were available.</p>
+<p class="lead">I recommend withholding approval for all four tariffs. The conventional actuarial model (M1) reduced deviance against the reference model (M0) by 5.41% in validation and 3.98% on test. None of the tariffs met the required standard for total losses.</p>
+<p>M0 groups drivers by age and vehicle power. M1 uses a wider set of rating factors. M2 uses gradient boosting. M3 adds a driver age and bonus-malus interaction to M1. The portfolio contains no observed incumbent prices.</p>
 <h3>Implications for policyholders</h3>
-<p>Against M1, the boosted model reduced test deviance by 1.34%. Moving to M2 would have changed 14,536 of the 100,287 test premiums by more than a quarter. The corresponding figure for M3 was 2,699. Neither comparison involved a material increase in total premium.</p>
+<p>M2 reduced test deviance by a further 1.34% against M1. At broadly the same total premium, 14,536 of 100,287 illustrative premiums differed from M1 by more than 25% under M2, compared with 2,699 under M3.</p>
 <div class="caption"><span>Figure 1</span>Number of policies with large premium changes relative to M1</div>
 $changes
 $move_note
-<p>The principal difference was in the number of large increases. Under M2, 9,507 policies would have faced an increase of more than 25%, against 1,407 under M3. The data contain no evidence about how many policyholders would have renewed at those prices.</p>
+<p>M2 produced 9,507 increases above 25%, compared with 1,407 under M3. The effect of these increases on renewals is unknown.</p>
 <h3>Decision requested</h3>
-<p>Retain M0 solely as the benchmark. Authorise further investigation of M2’s treatment of large claims and its performance for drivers under 25. There is insufficient evidence to introduce the M3 interaction as a lower-disruption alternative.</p>
+<p>Retain M0 solely as the benchmark. M1’s gains support further work on relative prices. Assess the large-loss allowance separately over several years and investigate M2’s underestimate for drivers under 25 before reconsidering implementation.</p>
 @@Evidence for the decision
 <h2>Assessment of the proposed tariffs</h2>
-<p>All four tariffs underestimated recorded losses in validation and overestimated them in the final test. None met the preselected range of 0.95 to 1.05 for the ratio of actual to expected losses. This conclusion holds under each of the three improvement thresholds examined.</p>
+<p>Recorded losses exceeded estimates in validation and fell below estimates on test. Every tariff failed the required range of 0.95 to 1.05 for actual to expected losses in both samples.</p>
 <div class="caption"><span>Table 1</span>Portfolio calibration and improvement in test deviance</div>
 $perf
 $perf_note
 <h3>Reliability of the improvement</h3>
-<p>M2’s advantage over M1 fell from 2.49% in validation to 1.34% in testing. The test interval excludes zero but includes improvements below the 1% threshold. For M3, the improvement fell from 1.45% to 0.17%. Its test interval includes zero.</p>
-<p>For drivers under 25, test losses exceeded M2’s estimates by 60%, compared with 49% for M1. Both samples flagged this group. A uniform increase to M2 premiums would compound the overestimate for the test portfolio as a whole.</p>
+<p>M2’s improvement over M1 fell from 2.49% in validation to 1.34% on test. Its test interval includes gains below the 1% threshold. M3’s gain fell from 1.45% to 0.17%, with an interval spanning zero.</p>
+<p>For drivers under 25, recorded test losses exceeded estimates by 60% under M2 and 49% under M1. Increasing all M2 premiums would compound the overestimate for the portfolio as a whole.</p>
 <div class="caption"><span>Table 2</span>Recorded claims and provision for large losses</div>
 $loss
 $loss_note
-<p>Each sample covered about 53,000 policy-years. All four tariffs understated costs up to the EUR 32,054 cap in both samples. Losses above the cap explain the reversal in overall calibration.</p>
+<p>All four tariffs understated capped costs in both samples. Losses above the cap explain the reversal in overall calibration. With premiums and expenses fixed, removing the largest validation claim (EUR 1.40 million) would raise M1’s illustrative margin from −7.39% to +3.37%. The primary results retain that claim.</p>
 <h3>Conditions for reconsideration</h3>
-<p>The split separated policy identifiers. Similar adjacent records may relate to the same risk. Before adoption, check performance on a later period with linked contracts kept together, review prices for younger drivers and quantify the cost of limiting increases.</p>
+<p>Use a later period of experience and keep linked contracts together. The current split separates identifiers, but related records may cross samples. Quantify the cost of limiting large increases.</p>
