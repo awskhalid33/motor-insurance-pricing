@@ -2,7 +2,7 @@
 
 **Aws Khalid** · French motor third-party liability · December 2026
 
-[Pricing committee paper](reports/pricing_committee.pdf) · [Technical report](reports/pricing_review.pdf) · [Interactive tariff comparison](quote/README.md) · [Final test findings](FINAL_TEST_FINDINGS.md)
+[Pricing committee paper](reports/pricing_committee.pdf) · [Technical report](reports/pricing_review.pdf) · [Interactive tariff comparison](https://awskhalid33.github.io/motor-insurance-pricing/) · [Final test findings](FINAL_TEST_FINDINGS.md)
 
 Would a more complex tariff improve estimates of claim costs enough to justify the changes in individual premiums?
 
@@ -60,7 +60,9 @@ The comparison uses illustrative annual premiums before tax. The adjustment fact
 
 The thresholds include movements in either direction. The data contain no incumbent premiums or customer responses. These comparisons therefore measure potential redistribution under the illustrative tariffs. A random historical split cannot establish future profitability.
 
-To explore individual examples, download [quote/index.html](quote/index.html) using GitHub's **Download raw file** option and open it locally in a browser. It contains 5,760 synthetic profiles with four annual premiums each. It works offline and displays the unadjusted premiums.
+The [interactive tariff comparison](https://awskhalid33.github.io/motor-insurance-pricing/) allows readers to compare annual premiums across all four tariffs for 5,760 synthetic risk profiles. Changing individual rating factors illustrates how each tariff responds. Premiums are unadjusted and exclude tax.
+
+An [offline version](quote/README.md) is also available. All calculations run locally in the browser.
 
 [Commercial assumptions](COMMERCIAL_METHOD.md) · [Validation impact](COMMERCIAL_FINDINGS.md) · [Separate synthetic UK renewal exercise](UK_RENEWAL_CONTROL.md)
 
