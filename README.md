@@ -1,206 +1,92 @@
-# Motor Insurance Pricing and Reserving
+# Motor insurance pricing and rate review
 
-## 1. Introduction
+**Aws Khalid** · French motor third-party liability · December 2026
 
-This project investigates the application of statistical and machine
-learning models to motor insurance pricing, as well as traditional
-actuarial methods for claims reserving.
+[Pricing committee paper](reports/pricing_committee.pdf) · [Technical report](reports/pricing_review.pdf) · [Interactive tariff comparison](quote/README.md) · [Final test findings](FINAL_TEST_FINDINGS.md)
 
-The aim of the pricing analysis is to determine whether more complex
-models provide a sufficient improvement in predictive accuracy to
-justify their use over traditional actuarial models. The effect of
-each model on the premiums charged to policyholders is also
-investigated.
+Would a more complex tariff improve estimates of claim costs enough to justify the changes in individual premiums?
 
-The reserving analysis examines the accuracy of different methods
-when estimating future claim payments using only the information
-available at an earlier valuation date.
+Gradient boosting reduced mean Tweedie deviance by **1.34%** against the conventional actuarial tariff on 100,287 independent test policies. At broadly the same total premium, **14.49% of policies** would have seen an increase or decrease of more than 25%.
 
+**Recommendation.** Retain the reference tariff as a provisional benchmark. None of the four tariffs met the portfolio calibration requirement. All four underestimated total recorded losses on validation and overestimated them on the final test.
 
+## Independent test results
 
-## Current Project Status
+The models were fitted on 468,308 policies and assessed on 100,302 validation policies. The [final test plan](FINAL_TEST_PLAN.md) and [model record](test_freeze.json) were committed before the reserved sample was scored. The test covered 53,124.54 policy-years, 3,925 claims and €8.20 million of recorded losses.
 
-The project infrastructure, data acquisition, initial
-data quality investigation and data reconciliation
-have been completed.
+| Tariff | Test deviance | Reduction against comparator | 95% interval for reduction | Loss A/E |
+|:---|---:|---:|---:|---:|
+| M0 · Reference GLM | 82.2110 | Reference | N/A | 0.9278 |
+| M1 · Frequency and severity GLMs | 78.9417 | 3.98% vs M0 | 2.66% to 5.43% | 0.9314 |
+| M2 · Gradient boosting | 77.8817 | 1.34% vs M1 | 0.67% to 2.01% | 0.9366 |
+| M3 · GLM with frequency interaction | 78.8093 | 0.17% vs M1 | −0.15% to 0.53% | 0.9309 |
 
-The original datasets have been verified and preserved
-using a permanent data manifest and a separate
-compressed backup.
+Lower exposure-weighted Tweedie deviance indicates better predictive performance. The intervals use 2,000 paired policy bootstrap samples with fitted models held fixed. Loss A/E divides recorded losses by predicted losses. The pre-specified acceptable range was 0.95 to 1.05.
 
-The original frequency dataset contains 678,013
-policies, of which 668,897 were retained in the
-primary modelling population.
+M2 achieved the lowest deviance. Its interval includes improvements below the 1% materiality threshold. For drivers under 25, recorded test losses were 1.60 times M2 predictions, compared with 1.49 times M1 predictions. The same segment deteriorated relative to M1 in validation.
 
-The reconciled portfolio accounts for 353,893.99
-policy-years of exposure, 26,444 recorded claims
-and EUR 59.91 million in recorded losses.
+M3 retained M1 severity and added a driver age by bonus-malus interaction to frequency. Its improvement over M1 fell from 1.45% on validation to 0.17% on test. The test interval includes zero.
 
-Alternative reconciliation assumptions were
-investigated to assess the sensitivity of the
-observed actuarial quantities.
+[Evaluation protocol](EXPERIMENTAL_PROTOCOL.md) · [Model development](M2_DESIGN.md) · [Interaction specification](M3_SPECIFICATION.md) · [Test tables](outputs/tables/final_test/)
 
-The current analytical pipeline consists of 13
-targets, with 63 automated test cases containing
-144 test assertions.
+## Why calibration changed direction
 
-The reconciliation results and sensitivity analysis
-are available in outputs/tables/.
+Recorded losses up to the training cap were approximately €6.80 million in each sample. Losses above the cap fell from €3.66 million on validation to approximately €1.40 million on test. The annual allowance of €42.09 per policy-year provided approximately €2.23 million in each sample.
 
-The next stage consists of establishing the
-experimental design, data partitions and model
-evaluation methodology before fitting the
-statistical models.
+![Capped losses, excess claims and the training allowance on validation and test](outputs/figures/pricing_review_losses.png)
 
-## 2. Data
+The test split between capped and excess amounts is reconstructed from rounded aggregates. The difference between samples gives little support for applying a uniform premium increase based on validation experience alone.
 
-Three separate settings are considered:
+[Validation findings](VALIDATION_FINDINGS.md) · [Large-claim sensitivities](VALIDATION_SENSITIVITY.md) · [Reconciliation sensitivities](VALIDATION_RECONCILIATION.md)
 
-- French motor third-party liability insurance data for the pricing
-  analysis.
-- US private passenger auto liability insurance data for the
-  reserving analysis.
-- Synthetic UK motor insurance quotes for an investigation of
-  renewal pricing controls.
+## Commercial impact
 
-These settings are analysed separately because the insurance markets,
-regulatory requirements and available data differ.
+The comparison uses illustrative annual premiums before tax. The adjustment factors equalised total earned premiums on validation and were carried forward unchanged to the test sample.
 
-Further information on the datasets, including their sources and
-any limitations, is given in DATA_SOURCES.md.
+| Change from M1 | Total test premium | Policies moving by more than 10% | Policies moving by more than 25% |
+|:---|---:|---:|---:|
+| M2 | +0.081% | 50.87% | 14.49% |
+| M3 | +0.084% | 14.06% | 2.69% |
 
-## 3. Pricing Models
+The thresholds include movements in either direction. The data contain no incumbent premiums or customer responses. These comparisons therefore measure potential redistribution under the illustrative tariffs. A random historical split cannot establish future profitability.
 
-Claim frequency and severity are modelled separately. The predicted
-annual claim frequency and mean claim severity are then used to
-estimate the expected annual claim cost, with an allowance for
-large claims where applicable.
+To explore individual examples, download [quote/index.html](quote/index.html) using GitHub's **Download raw file** option and open it locally in a browser. It contains 5,760 synthetic profiles with four annual premiums each. It works offline and displays the unadjusted premiums.
 
-Four models are considered:
+[Commercial assumptions](COMMERCIAL_METHOD.md) · [Validation impact](COMMERCIAL_FINDINGS.md) · [Separate synthetic UK renewal exercise](UK_RENEWAL_CONTROL.md)
 
-| Model | Description |
-|-------|-------------|
-| M0 | Simple Poisson GLM with constant mean claim severity |
-| M1 | Poisson and Gamma GLMs with additional explanatory variables |
-| M2 | Gradient-boosted frequency and severity models |
-| M3 | Revised GLMs with interactions identified using the boosted models |
+## Data and scope
 
-The data are split into training, validation and test sets. The
-training set is used to fit the models, the validation set is used
-for model selection, and the test set is only used for the final
-evaluation.
+The French frequency file contained 678,013 policies. Of these, 9,116 had reported claims without matched amounts. The primary analysis excluded those policies and retained 668,897 policies with 26,444 recorded claims. The estimates concern recorded losses. Unresolved amounts limit generalisation to the full portfolio.
 
-The models are compared using predictive accuracy, calibration
-and the resulting changes in policyholder premiums.
+The pricing review is complete. A separate US motor claims reserving study is planned. The UK renewal examples use synthetic quotes in sterling and do not establish regulatory compliance.
 
-The effect of large claims on model performance is investigated
-by fitting the models under different claim caps and without
-a cap. Bootstrap confidence intervals are also computed to
-assess uncertainty in model performance.
+[Data sources](DATA_SOURCES.md) · [Data manifest](data_manifest.yml) · [Methodological decisions](DECISIONS.md)
 
-## 4. Commercial Pricing Analysis
+## Reproduction
 
-The expected claim costs are used to calculate illustrative
-insurance premiums, allowing for expenses and a profit margin.
+The published PDFs, [aggregate tables](outputs/tables/) and offline comparison can be reviewed without R. To rebuild the HTML reports from committed aggregates, run the following from the repository root.
 
-The premiums produced by the different models are compared both
-before and after adjustment to a common total premium. This
-allows changes in the distribution of premiums between
-policyholders to be investigated separately from changes in
-the overall level of premium.
+```sh
+Rscript --vanilla scripts/render_publications.R
+```
 
-The effect of increases in claim costs on the expected loss ratio
-is also considered.
+The [publication notes](reports/PUBLICATIONS.md) describe the optional PDF build. To check the committed HTML in a temporary clone with Git, Bash and R, run the following.
 
-## 5. Reserving Analysis
+```sh
+bash scripts/check_clean_clone.sh reports
+```
 
-The chain ladder and Bornhuetter-Ferguson methods are used to
-estimate future claim payments from historical development
-triangles.
+For the analytical pipeline, use a separate checkout. Development used R 4.5.2 on Apple silicon. Restore the locked packages and obtain the original files using the recorded checksums.
 
-The estimates are compared with subsequently observed claim
-payments to assess the accuracy of each method. The effect of
-changes in the expected loss ratio and claims development
-assumptions is also investigated.
-
-## 6. Implementation and Reproducibility
-
-The analysis is conducted in R.
-
-The packages renv, targets and testthat are used to manage package
-versions, organise the analysis and test the calculations,
-respectively.
-
-The modelling assumptions and parameters are given in config.yml.
-The reasons for the main methodological decisions are recorded
-in DECISIONS.md.
-
-Raw and processed datasets are excluded from version control.
-
-
-### Data Acquisition
-
-The original datasets can be obtained and verified by running:
-
-```bash
+```sh
+Rscript -e 'renv::restore(prompt = FALSE)'
 Rscript scripts/download_data.R
-```
-
-The dataset versions, file sizes and checksums are given in
-data_manifest.yml.
-
-If the datasets already exist locally and match the recorded
-checksums, no further download is required. Otherwise, the
-original source and any registered alternative sources are
-considered.
-
-An extracted local backup can also be supplied. Any recovered
-file must match the checksums recorded in the data manifest
-before it is used in the analysis.
-
-The original datasets are retained without modification.
-
-
-### Running the Analysis
-
-The required R packages can be installed using:
-
-```r
-renv::restore()
-```
-
-The automated tests can be run from the terminal using:
-
-```bash
 Rscript scripts/run_tests.R
+Rscript -e 'targets::tar_make()'
+Rscript -e 'stopifnot(length(targets::tar_outdated()) == 0L)'
+Rscript -e 'renv::status()'
 ```
 
-The analytical pipeline can be run using:
+The pipeline rebuilds training and validation results. Raw data, processed records and the local targets store are excluded from Git. The original [freeze verification](scripts/freeze_test_plan.R) depends on identifiers in that store. A fresh build can produce different identifiers. Preserve the committed manifest and investigate any discrepancy. The [final evaluation](scripts/final_evaluation.R) is separate from the routine build. The published test results remain fixed.
 
-```r
-targets::tar_make()
-```
-
-At the current stage, the pipeline reads and validates the
-configuration file. Further stages will be added as the data
-preparation and modelling are completed.
-
-
-## 7. Project Status
-
-The project is currently under development. The models have not
-yet been fitted, and no conclusions have been established.
-
-The pricing analysis will be completed before the reserving
-analysis.
-
-## 8. Limitations
-
-This project is an independent actuarial investigation using
-publicly sourced data and illustrative commercial assumptions.
-The results should not be interpreted as recommendations for
-the pricing or reserving of an actual insurance portfolio.
-
-## Author
-
-Aws Khalid
+[MIT licence](LICENSE) · [Report sources](reports/) · [Automated tests](tests/testthat/)
