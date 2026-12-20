@@ -1,6 +1,6 @@
 # Motor insurance pricing publications
 
-The committee paper and technical report are available as standalone HTML and PDF files. The revised technical report includes two supplementary pages on record dependence, capped calibration and claim amounts. The underlying evaluation remains the one recorded at commit 44c0542.
+The committee paper and technical report are available as standalone HTML and PDF files. The revised technical report includes two supplementary pages on record dependence, capped calibration and claim amounts. The underlying evaluation remains the one recorded at commit a29ac23.
 
 ## Reproduction
 
@@ -12,6 +12,6 @@ The Quarto alternative for the technical report is `quarto render reports/pricin
 
 Edit reports/committee.txt and reports/technical.txt. Each @@ line starts a new page with a running heading. Lines beginning with $ insert a named exhibit from scripts/publication.R. The shared print and screen rules are in reports/publication.css. For future studies, reuse these rules with a new data reader and text. Keep the report date, source note and portfolio labels specific to each study.
 
-The recommendation and interpretation are authored for commit 44c0542. They require editorial review if the evidence changes. Tables 2 and 3 of the technical report use the recorded portfolio audit and partition totals. The comparison chart, segment flags, stress results, excess loss reconstruction and movement chart use the exported CSVs. No training, model fitting or final test scoring takes place.
+The recommendation and interpretation are authored for commit a29ac23. They require editorial review if the evidence changes. Tables 2 and 3 of the technical report use the recorded portfolio audit and partition totals. The comparison chart, segment flags, stress results, excess loss reconstruction and movement chart use the exported CSVs. No training, model fitting or final test scoring takes place.
 
 Tables 7 and 8 are editorial summaries of the supplementary CSVs. The HTML renderer does not regenerate the supplementary analysis. Check the source tables separately using the commands in [the reproducibility record](../REPRODUCIBILITY.md). The revised PDFs were printed from the HTML using WeasyPrint at A4 size. PDF appearance can vary with the print engine.

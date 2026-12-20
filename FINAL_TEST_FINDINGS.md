@@ -7,8 +7,8 @@ conditions for unconditional adoption. M2 achieved the lowest test deviance,
 although it underestimated losses in several supported groups. The test
 provides weaker evidence for the M3 interaction than validation did.
 
-The plan and assumptions were committed in `5026f15` and the evaluation
-script in `8fbd0b2` before scoring. The script verified the freeze and
+The plan and assumptions were committed in `6786b38` and the evaluation
+script in `d3b375a` before scoring. The script verified the freeze and
 reproduced the validation predictions for all four models. Of 101,702
 reserved policies, 1,415 were quarantined under the original rule. The
 100,287 eligible policies contributed 53,124.54 policy-years, 3,925 claims

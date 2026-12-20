@@ -2,10 +2,18 @@
 
 ## 1. Scope
 
-An independent checkout of commit
-7ca6efa7d477b619df9d055e4e5dadc2a2262479
-was used to reproduce the pricing analysis on
-20 December 2026.
+The pricing analysis was reproduced on 20 December 2026 in a separate
+checkout before the author email was replaced in Git history. The
+corresponding commit in this repository is
+`7e27f8facd0b3465f6d364a6806a8ba50c01f852`. Its tracked files match
+the original checkout byte for byte.
+
+The email change produced new commit and tag identifiers. The project
+trees matched across all 35 original commits. Both annotated version
+tags refer to the corresponding revisions. The current documentation
+uses the new identifiers. Archived documents at the original tags
+retain the earlier references. The history check compared files and
+did not repeat the analytical rebuild.
 
 The purpose was to establish whether the original
 training and validation results could be recovered

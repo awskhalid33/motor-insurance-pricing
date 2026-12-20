@@ -100,7 +100,7 @@ $st
 <tr><td>Assumption checks</td><td>VALIDATION_SENSITIVITY.md, VALIDATION_RECONCILIATION.md</td></tr>
 <tr><td>Commercial basis</td><td>COMMERCIAL_METHOD.md, UK_RENEWAL_CONTROL.md</td></tr>
 <tr><td>Final assessment</td><td>FINAL_TEST_PLAN.md, FINAL_TEST_FINDINGS.md</td></tr></tbody></table>
-<div class="source">Git records: decision freeze 5026f15, evaluation code 8fbd0b2 and test results 44c0542. Table references are relative to outputs/tables. Reports use aggregate results only.</div>
+<div class="source">Git records: decision freeze 6786b38, evaluation code d3b375a and test results a29ac23. Table references are relative to outputs/tables. Reports use aggregate results only.</div>
 @@Supplement A &nbsp; Record dependence
 <h2>How much does the unit of analysis matter?</h2>
 <p class="lead">The test set held out policy identifiers. The data cannot establish whether the same insured risk appears under different identifiers. We examined this limitation after the final evaluation, keeping the original predictions fixed.</p>
